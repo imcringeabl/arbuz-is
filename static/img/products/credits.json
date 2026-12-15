@@ -6,8 +6,8 @@
  },
  "Melon Torpeda": {
   "file": "img/products/melon-torpeda.jpg",
-  "source": "https://en.wikipedia.org/wiki/Cantaloupe",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Meloen_vrucht_met_bloem.jpg/500px-Meloen_vrucht_met_bloem.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3ACucumis_melo_var._reticulatus_%28photo_by_Scott_Bauer%29.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cucumis%20melo%20var.%20reticulatus%20%28photo%20by%20Scott%20Bauer%29.jpg?width=800"
  },
  "Apples Aport": {
   "file": "img/products/apples-aport.jpg",
@@ -26,8 +26,8 @@
  },
  "Grapes": {
   "file": "img/products/grapes.jpg",
-  "source": "https://en.wikipedia.org/wiki/Grape",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Grapes%2C_Rostov-on-Don%2C_Russia.jpg/500px-Grapes%2C_Rostov-on-Don%2C_Russia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3AGrapes_%282%29.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grapes%20%282%29.jpg?width=800"
  },
  "Tomatoes": {
   "file": "img/products/tomatoes.jpg",
@@ -76,8 +76,8 @@
  },
  "Bread Baton": {
   "file": "img/products/bread-baton.jpg",
-  "source": "https://en.wikipedia.org/wiki/Baguette",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Baguettes%2C_Paris%2C_France_-_panoramio.jpg/500px-Baguettes%2C_Paris%2C_France_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3ABaguette_mie.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baguette%20mie.jpg?width=800"
  },
  "Tandyr Nan": {
   "file": "img/products/tandyr-nan.jpg",
@@ -86,8 +86,8 @@
  },
  "Chicken Fillet": {
   "file": "img/products/chicken-fillet.jpg",
-  "source": "https://en.wikipedia.org/wiki/Chicken_as_food",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Chickens_in_market.jpg/500px-Chickens_in_market.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3ARaw_chicken_slices.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Raw%20chicken%20slices.jpg?width=800"
  },
  "Water Tau 5L": {
   "file": "img/products/water-tau-5l.jpg",
@@ -101,8 +101,8 @@
  },
  "Rice Lazer": {
   "file": "img/products/rice-lazer.jpg",
-  "source": "https://en.wikipedia.org/wiki/Rice",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg/500px-20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3ARice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice%20Grains%20at%20Bakin%20Dogo%20Market%20Kaduna%20North.jpg?width=800"
  },
  "Honey Esik": {
   "file": "img/products/honey-esik.jpg",
@@ -111,13 +111,13 @@
  },
  "Beef Tenderloin": {
   "file": "img/products/beef-tenderloin.jpg",
-  "source": "https://en.wikipedia.org/wiki/Beef_tenderloin",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/BeefCutTenderloin.png/500px-BeefCutTenderloin.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3ARaw_beef_steak%2C_2011.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Raw%20beef%20steak%2C%202011.jpg?width=800"
  },
  "Kazy": {
   "file": "img/products/kazy.jpg",
-  "source": "https://en.wikipedia.org/wiki/Kazy",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Kazy_2018-10-26-23_59_Sentinel-2_L2A.jpg/500px-Kazy_2018-10-26-23_59_Sentinel-2_L2A.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3A%27Horse_meat_sausages%27_in_Chorsu_Bazaar.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%27Horse%20meat%20sausages%27%20in%20Chorsu%20Bazaar.jpg?width=800"
  },
  "Salmon Steak": {
   "file": "img/products/salmon-steak.jpg",
@@ -126,8 +126,8 @@
  },
  "Flour Altyn Dan": {
   "file": "img/products/flour-altyn-dan.jpg",
-  "source": "https://en.wikipedia.org/wiki/Flour",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Soy_powder.jpg/500px-Soy_powder.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3AAll-Purpose_Flour_%284107895947%29.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/All-Purpose%20Flour%20%284107895947%29.jpg?width=800"
  },
  "Sunflower Oil": {
   "file": "img/products/sunflower-oil.jpg",
@@ -136,8 +136,8 @@
  },
  "Cheese Gouda": {
   "file": "img/products/cheese-gouda.jpg",
-  "source": "https://en.wikipedia.org/wiki/Gouda_cheese",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chesses_gouda_affinage.JPG/500px-Chesses_gouda_affinage.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3AWinterswijk_%28NL%29%2C_Wochenmarkt_--_2024_--_4337.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Winterswijk%20%28NL%29%2C%20Wochenmarkt%20--%202024%20--%204337.jpg?width=800"
  },
  "Baursak": {
   "file": "img/products/baursak.jpg",
@@ -151,7 +151,12 @@
  },
  "Buckwheat": {
   "file": "img/products/buckwheat.jpg",
-  "source": "https://en.wikipedia.org/wiki/Buckwheat",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Japanese_Buckwheat_Flower.JPG/500px-Japanese_Buckwheat_Flower.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "source": "https://commons.wikimedia.org/wiki/File%3AGrechka.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grechka.jpg?width=800"
+ },
+ "Kurt": {
+  "file": "img/products/kurt.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File%3AMongolian_dried_yogurt.jpg",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mongolian%20dried%20yogurt.jpg?width=800"
  }
 }
