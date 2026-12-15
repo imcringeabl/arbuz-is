@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block content %}
+<h4>AI demand forecast</h4>
+<p class="small text-muted">Model: linear trend over the last 8 weeks of sales + day-of-week seasonality (weekends sell more). Accuracy is checked on the last 7 real days (MAE = average error, units per day). The forecast feeds the reorder suggestions in Supply chain.</p>
+<div class="row g-3">
+<div class="col-lg-7"><div class="card p-3">
+  <form method="get" class="d-flex gap-2 mb-2"><select class="form-select" name="pid" onchange="this.form.submit()">
+    {% for r in fc %}<option value="{{ r.id }}" {{ 'selected' if r.id==sel.id }}>{{ r.emoji }} {{ r.name }}</option>{% endfor %}</select></form>
+  <canvas id="fc" height="140"></canvas>
+  <div class="row text-center mt-3 small">
+    <div class="col"><div class="text-muted">Sold last 7 d</div><b>{{ sel.last7 }}</b></div>
+    <div class="col"><div class="text-muted">Forecast next 7 d</div><b>{{ sel.forecast_7d }}</b></div>
+    <div class="col"><div class="text-muted">Stock</div><b>{{ sel.stock }}</b></div>
+    <div class="col"><div class="text-muted">Error (MAE)</div><b>±{{ sel.mae }}/day</b></div>
+  </div>
+  <div class="alert {{ 'alert-danger' if sel.reorder_qty else 'alert-success' }} mt-3 mb-0 py-2 small">
+    {% if sel.reorder_qty %}🤖 Recommendation: order <b>{{ sel.reorder_qty }}</b> from {{ sel.supplier }} (arrives in {{ sel.lead_days }} d). Stock lasts ~{{ sel.days_left }} days.
+    {% elif sel.incoming %}🤖 No extra order needed: {{ sel.incoming }} units are already ordered and cover the forecast. Current stock lasts ~{{ sel.days_left }} days.
+    {% else %}🤖 Stock is enough for the forecast period (~{{ sel.days_left }} days).{% endif %}
+  </div>
+</div></div>
+<div class="col-lg-5"><div class="card table-responsive" style="max-height:560px">
+<table class="table table-sm mb-0"><thead class="sticky-top bg-white"><tr><th>Product</th><th>Last 7 d</th><th>Next 7 d</th><th>Trend</th></tr></thead>
+{% for r in fc %}<tr><td><a href="?pid={{ r.id }}">{{ r.emoji }} {{ r.name }}</a></td><td>{{ r.last7 }}</td><td><b>{{ r.forecast_7d }}</b></td>
+<td>{% if r.forecast_7d > r.last7*1.05 %}<span class="text-success">▲</span>{% elif r.forecast_7d < r.last7*0.95 %}<span class="text-danger">▼</span>{% else %}▬{% endif %}</td></tr>{% endfor %}
+</table></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const ch = {{ chart|tojson }};
+const labels = ch.hist_dates.concat(ch.fut_dates).map(d => d.slice(5));
+const hist = ch.hist.concat(Array(ch.fut.length).fill(null));
+const fut = Array(ch.hist.length - 1).fill(null).concat([ch.hist[ch.hist.length-1]]).concat(ch.fut);
+new Chart(document.getElementById('fc'), {type:'line', data:{labels, datasets:[
+  {label:'Actual sales', data:hist, borderColor:'#1f9d55', tension:.3, pointRadius:2},
+  {label:'AI forecast', data:fut, borderColor:'#f0a202', borderDash:[6,4], tension:.3, pointRadius:2}]},
+  options:{scales:{y:{beginAtZero:true, title:{display:true, text:'units / day'}}}}});
+</script>
+{% endblock %}

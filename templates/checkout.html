@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<div class="row justify-content-center"><div class="col-md-6">
+<h4>Checkout</h4>
+<div class="card p-3 mb-3">
+  <div class="d-flex justify-content-between"><span>Items</span><span>{{ c.subtotal|kzt }}</span></div>
+  {% if c.discount %}<div class="d-flex justify-content-between text-success"><span>Promo {{ c.promo.code }}</span><span>−{{ c.discount|kzt }}</span></div>{% endif %}
+  <div class="d-flex justify-content-between"><span>Delivery</span><span>{{ c.fee|kzt }}</span></div>
+  <div class="d-flex justify-content-between fw-bold fs-5"><span>To pay</span><span>{{ c.total|kzt }}</span></div>
+</div>
+<form class="card p-3" method="post">{{ csrf() }}
+  <label class="form-label">Delivery address</label>
+  <input class="form-control mb-3" name="address" value="Satpaev st 22, apt 15" required>
+  <div class="d-flex justify-content-between align-items-center"><label class="form-label mb-1">Card number</label><span class="badge bg-warning text-dark">TEST MODE</span></div>
+  <input class="form-control mb-2" name="card" value="4242 4242 4242 4242" inputmode="numeric" required>
+  <div class="row g-2 mb-3"><div class="col"><input class="form-control" value="12/28" aria-label="Expiry"></div><div class="col"><input class="form-control" value="123" aria-label="CVC"></div></div>
+  <div class="small text-muted mb-3">Test cards: 4242 4242 4242 4242 = success, 4000 0000 0000 0002 = declined. No real money is charged.</div>
+  <button class="btn btn-brand w-100">Pay {{ c.total|kzt }}</button>
+</form>
+</div></div>
+{% endblock %}

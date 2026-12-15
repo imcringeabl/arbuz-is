@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-3">
+<div class="col-md-6">
+  <div class="card p-3">
+    <h5>Order #{{ o.id }} <span id="st" class="badge bg-primary">{{ o.status }}</span></h5>
+    <div class="small text-muted mb-2">{{ o.created_at[:16] }} · {{ o.address }}</div>
+    <div class="timeline">
+    {% for s in STATUSES %}
+      {% set e = events.get(s) %}
+      <div class="step {{ 'done' if e }}"><div class="dot">{{ '✓' if e else loop.index }}</div>
+        <div><div class="fw-semibold">{{ {'New':'Order placed','Paid':'Payment confirmed','Packing':'Packing at warehouse','On the way':'Courier on the way','Delivered':'Delivered'}[s] }}</div>
+        <div class="small text-muted">{% if e %}{{ e.at[11:16] }} · {{ e.by_user }}{% else %}waiting{% endif %}</div></div></div>
+    {% endfor %}
+    </div>
+    {% if me.role != 'customer' and o.status != 'Delivered' %}
+    <form method="post" action="{{ url_for('order_next', oid=o.id) }}" class="mt-2">{{ csrf() }}<button class="btn btn-brand">Move to next status →</button></form>
+    {% endif %}
+    {% if me.role == 'customer' and o.status != 'Delivered' %}<div class="small text-muted mt-2">This page updates automatically.</div>{% endif %}
+  </div>
+</div>
+<div class="col-md-6">
+  <div class="card p-3">
+    {% if me.role != 'customer' %}<div class="mb-2"><b>{{ o.cname }}</b> · {{ o.phone }}</div>{% endif %}
+    {% for i in items %}<div class="d-flex justify-content-between border-bottom py-1"><span>{{ i.emoji }} {{ i.name }} × {{ i.qty }}</span><span>{{ (i.qty*i.price)|kzt }}</span></div>{% endfor %}
+    <div class="d-flex justify-content-between mt-2"><span>Subtotal</span><span>{{ o.subtotal|kzt }}</span></div>
+    {% if o.discount %}<div class="d-flex justify-content-between text-success"><span>Promo {{ o.promo }}</span><span>−{{ o.discount|kzt }}</span></div>{% endif %}
+    <div class="d-flex justify-content-between"><span>Delivery</span><span>{{ o.delivery_fee|kzt }}</span></div>
+    <div class="d-flex justify-content-between fw-bold"><span>Total</span><span>{{ o.total|kzt }}</span></div>
+    <div class="small text-muted mt-1">Payment: {{ o.payment_status }}</div>
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if o.status != 'Delivered' %}
+<script>
+const cur = {{ o.status|tojson }};
+setInterval(async () => {
+  const r = await fetch("{{ url_for('order_status_api', oid=o.id) }}");
+  if (r.ok) { const j = await r.json(); if (j.status !== cur) location.reload(); }
+}, 5000);
+</script>
+{% endif %}
+{% endblock %}

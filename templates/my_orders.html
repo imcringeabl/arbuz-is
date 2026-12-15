@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h4>My orders</h4>
+<div class="card">
+<div class="list-group list-group-flush">
+{% for o in orders %}
+  <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{{ url_for('order_track', oid=o.id) }}">
+    <div><b>#{{ o.id }}</b> <span class="small text-muted">{{ o.created_at[:16] }}</span></div>
+    <div><span class="badge {{ 'bg-success' if o.status=='Delivered' else 'bg-primary' }} badge-status">{{ o.status }}</span> <span class="ms-2">{{ o.total|kzt }}</span></div>
+  </a>
+{% else %}<div class="list-group-item">No orders yet.</div>{% endfor %}
+</div></div>
+{% endblock %}

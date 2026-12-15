@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h4>All orders</h4>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-sm {{ 'btn-brand' if not status else 'btn-outline-secondary' }}" href="{{ url_for('all_orders') }}">All</a>
+  {% for s in STATUSES %}<a class="btn btn-sm {{ 'btn-brand' if s==status else 'btn-outline-secondary' }}" href="{{ url_for('all_orders', status=s) }}">{{ s }}</a>{% endfor %}
+</div>
+<div class="card table-responsive"><table class="table table-sm mb-0">
+<thead><tr><th>#</th><th>Date</th><th>Customer</th><th>Status</th><th>Payment</th><th>Total</th></tr></thead>
+{% for o in rows %}<tr><td><a href="{{ url_for('order_track', oid=o.id) }}">{{ o.id }}</a></td><td>{{ o.created_at[:16] }}</td><td>{{ o.cname }}</td><td>{{ o.status }}</td><td class="small">{{ o.payment_status }}</td><td>{{ o.total|kzt }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

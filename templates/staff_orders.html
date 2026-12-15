@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block content %}
+<h4>Order process</h4>
+<p class="small text-muted">New → Paid → Packing → On the way → Delivered. Move each order to the next step.</p>
+<div class="row g-3">
+{% for st, orders in board.items() %}
+  <div class="col-md-4">
+    <div class="card p-2 h-100">
+      <h6 class="p-2 mb-0">{{ st }} <span class="badge bg-secondary">{{ orders|length }}</span></h6>
+      {% for o in orders %}
+      <div class="border rounded p-2 m-1 bg-white">
+        <div class="d-flex justify-content-between"><a href="{{ url_for('order_track', oid=o.id) }}"><b>#{{ o.id }}</b></a><span class="small text-muted">{{ o.created_at[11:16] }}</span></div>
+        <div class="small">{{ o.cname }} · {{ o.n }} items · {{ o.total|kzt }}</div>
+        <form method="post" action="{{ url_for('order_next', oid=o.id) }}" class="mt-1">{{ csrf() }}
+          <button class="btn btn-sm btn-brand w-100">{{ {'Paid':'Start packing','Packing':'Hand to courier','On the way':'Mark delivered'}[st] }} →</button>
+        </form>
+      </div>
+      {% else %}<div class="small text-muted p-2">Empty</div>{% endfor %}
+    </div>
+  </div>
+{% endfor %}
+</div>
+<h6 class="mt-4">Recently delivered</h6>
+<div class="card"><table class="table table-sm mb-0">
+{% for o in delivered %}<tr><td><a href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.cname }}</td><td>{{ o.created_at[:16] }}</td><td>{{ o.total|kzt }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
+{% block scripts %}<script>setTimeout(() => location.reload(), 20000);</script>{% endblock %}
