@@ -1,20 +1,27 @@
-{% extends "base.html" %}{% block content %}
-<a href="{{ url_for('crm') }}" class="small">← CRM</a>
-<div class="row g-3 mt-1">
-<div class="col-md-4"><div class="card p-3">
-  <h5>{{ c.name }}</h5>
-  <span class="badge {{ {'VIP':'bg-success','Regular':'bg-primary','New':'bg-warning text-dark','Sleeping':'bg-secondary'}[c.segment] }} mb-2" style="width:fit-content">{{ c.segment }}</span>
-  <div class="small">{{ c.phone }}<br>{{ c.email }}<br>{{ c.district }} district<br>Customer since {{ c.created_at[:10] }}</div>
-  <hr><div class="d-flex justify-content-between"><span>Orders</span><b>{{ c.n_orders }}</b></div>
-  <div class="d-flex justify-content-between"><span>Total spent</span><b>{{ c.spent|kzt }}</b></div>
-  <div class="d-flex justify-content-between"><span>Average order</span><b>{{ (c.spent // c.n_orders if c.n_orders else 0)|kzt }}</b></div>
-  <hr><h6>Favourite products</h6>
-  {% for f in fav %}<div class="small">{{ f.emoji }} {{ f.name }} × {{ f.q }}</div>{% endfor %}
-</div></div>
-<div class="col-md-8"><div class="card table-responsive"><table class="table table-sm mb-0">
-<thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Promo</th><th>Total</th></tr></thead>
-{% for o in orders %}<tr><td><a href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.created_at[:16] }}</td><td>{{ o.status }}</td><td>{{ o.promo or '' }}</td><td>{{ o.total|kzt }}</td></tr>
-{% else %}<tr><td colspan="5">No orders yet</td></tr>{% endfor %}
-</table></div></div>
+{% extends "base.html" %}{% block title %}{{ c.name }}, Arbuz IS{% endblock %}{% block content %}
+<p class="small"><a href="{{ url_for('crm') }}">Back to customers</a></p>
+<div class="head"><div><h1>{{ c.name }}</h1><p>{{ c.district }} district, customer since <span class="num">{{ c.created_at[:10] }}</span></p></div><span class="tag {{ 'tag--accent' if c.segment=='Sleeping' }}">{{ c.segment }}</span></div>
+<div class="grid-2">
+<section>
+  <div class="table-wrap"><table>
+  <thead><tr><th>Order</th><th>Placed</th><th>Status</th><th>Promo</th><th class="num">Total</th></tr></thead>
+  <tbody>
+  {% for o in orders %}<tr><td><a class="num" href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td class="mono small">{{ o.created_at[:16] }}</td><td>{{ o.status }}</td><td class="num small">{{ o.promo or '' }}</td><td class="num">{{ o.total|kzt }}</td></tr>
+  {% else %}<tr><td colspan="5" class="empty">No orders yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<aside class="sheet">
+  <dl class="facts">
+    <dt>Phone</dt><dd class="num small">{{ c.phone }}</dd>
+    <dt>Email</dt><dd class="small">{{ c.email }}</dd>
+    <dt>Orders</dt><dd class="num">{{ c.n_orders }}</dd>
+    <dt>Total spent</dt><dd class="num">{{ c.spent|kzt }}</dd>
+    <dt>Average order</dt><dd class="num">{{ (c.spent // c.n_orders if c.n_orders else 0)|kzt }}</dd>
+  </dl>
+  <h2 class="mt">Buys most</h2>
+  <div class="table-wrap"><table><tbody>
+  {% for f in fav %}<tr><td>{{ f.name }}</td><td class="num">{{ f.q }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</aside>
 </div>
 {% endblock %}

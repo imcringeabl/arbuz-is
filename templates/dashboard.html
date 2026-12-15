@@ -1,34 +1,52 @@
-{% extends "base.html" %}{% block content %}
-<div class="d-flex justify-content-between align-items-center mb-2"><h4 class="mb-0">Manager dashboard</h4><span class="small text-muted">live · updates every 10 s</span></div>
-<div class="row g-3 mb-3">
-  <div class="col-6 col-lg-3"><div class="card p-3 kpi h-100"><div class="small text-muted">Revenue today</div><div class="val" id="k1">{{ k.rev_today|kzt }}</div><div class="small">30 days: <span id="k1b">{{ k.rev30|kzt }}</span></div>
-    <div class="note mt-2"><b>Decision:</b> compare with the same weekday; if it falls, launch a promo or check delivery slots.</div></div></div>
-  <div class="col-6 col-lg-3"><div class="card p-3 kpi h-100"><div class="small text-muted">Orders today</div><div class="val" id="k2">{{ k.n_today }}</div><div class="small">in progress now: <span id="k2b">{{ k.in_progress }}</span></div>
-    <div class="note mt-2"><b>Decision:</b> how many packers and couriers to put on the next shift.</div></div></div>
-  <div class="col-6 col-lg-3"><div class="card p-3 kpi h-100"><div class="small text-muted">Average order value (30 d)</div><div class="val" id="k3">{{ k.aov|kzt }}</div><div class="small">free delivery from 10 000 ₸</div>
-    <div class="note mt-2"><b>Decision:</b> set the free-delivery threshold and bundle offers to raise the basket.</div></div></div>
-  <div class="col-6 col-lg-3"><div class="card p-3 kpi h-100 {{ 'border border-danger' if k.low }}"><div class="small text-muted">Low-stock products</div><div class="val text-danger" id="k4">{{ k.low|length }}</div><div class="small" id="k4b">{% for p in k.low[:3] %}{{ p.emoji }} {{ p.name }} ({{ p.stock }}) {% endfor %}</div>
-    <div class="note mt-2"><b>Decision:</b> what to reorder today so customers don't see "out of stock". <a href="{{ url_for('supply') }}">Open supply →</a></div></div></div>
+{% extends "base.html" %}{% block title %}Dashboard, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>Today at Arbuz</h1><p class="live" aria-live="polite">Live, refreshes every 10 seconds</p></div>
+<div class="stats">
+  <div class="stat"><span class="stat__label">Revenue today</span><span class="stat__value" id="k1">{{ k.rev_today|kzt }}</span><span class="stat__sub">30 days: <span class="num" id="k1b">{{ k.rev30|kzt }}</span></span>
+    <p class="stat__decision"><b>Decision:</b> compare with the same weekday; if it falls, launch a promo or check delivery slots.</p></div>
+  <div class="stat"><span class="stat__label">Orders today</span><span class="stat__value" id="k2">{{ k.n_today }}</span><span class="stat__sub">In progress now: <span class="num" id="k2b">{{ k.in_progress }}</span></span>
+    <p class="stat__decision"><b>Decision:</b> how many packers and couriers to put on the next shift.</p></div>
+  <div class="stat"><span class="stat__label">Average order, 30 days</span><span class="stat__value" id="k3">{{ k.aov|kzt }}</span><span class="stat__sub">Free delivery from <span class="num">10 000 ₸</span></span>
+    <p class="stat__decision"><b>Decision:</b> set the free-delivery threshold and bundles that raise the basket.</p></div>
+  <div class="stat"><span class="stat__label">Products below minimum</span><span class="stat__value {{ 'stat__value--accent' if k.low }}" id="k4">{{ k.low|length }}</span><span class="stat__sub" id="k4b">{% for p in k.low[:3] %}{{ p.name }} ({{ p.stock }}){{ ', ' if not loop.last }}{% endfor %}</span>
+    <p class="stat__decision"><b>Decision:</b> what to reorder today so customers don’t see “out of stock”. <a href="{{ url_for('supply') }}">Open supply</a></p></div>
 </div>
-<div class="row g-3">
-  <div class="col-lg-8"><div class="card p-3"><h6>Revenue, last 30 days (₸)</h6><canvas id="rev" height="150"></canvas></div></div>
-  <div class="col-lg-4"><div class="card p-3"><h6>Customer segments (CRM)</h6><div style="height:260px"><canvas id="seg"></canvas></div></div></div>
-  <div class="col-12"><div class="card p-3"><h6>Revenue by category, 30 days (₸)</h6><div style="height:240px"><canvas id="cat"></canvas></div></div></div>
+<div class="section-title"><h2>Revenue, last 30 days</h2><span class="small muted">tenge per day</span></div>
+<div class="sheet"><div class="chart-box"><canvas id="rev" aria-label="Daily revenue for the last 30 days"></canvas></div></div>
+<div class="grid-halves">
+  <section>
+    <div class="section-title"><h2>Revenue by category, 30 days</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Category</th><th class="num">Revenue</th><th class="num">Share</th></tr></thead>
+      <tbody>{% set tot = k.cat_values|sum %}{% for l in k.cat_labels %}<tr><td>{{ l }}</td><td class="num">{{ k.cat_values[loop.index0]|kzt }}</td><td class="num">{{ '%.0f'|format(100*k.cat_values[loop.index0]/tot if tot else 0) }}%</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section>
+    <div class="section-title"><h2>Customer segments</h2><a class="small" href="{{ url_for('crm') }}">Open CRM</a></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Segment</th><th class="num">Customers</th></tr></thead>
+      <tbody>{% for l in k.seg_labels %}<tr><td>{{ l }}</td><td class="num">{{ k.seg_values[loop.index0] }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
 </div>
 {% endblock %}
 {% block scripts %}
 <script>
+const css = getComputedStyle(document.documentElement);
+const tok = (n) => css.getPropertyValue(n).trim();
+Chart.defaults.font.family = tok('--font-outlier');
+Chart.defaults.color = tok('--color-muted');
 const fmt = v => Math.round(v).toLocaleString('ru-RU') + ' ₸';
-const green = '#1f9d55';
-const rev = new Chart(document.getElementById('rev'), {type:'line', data:{labels:{{ k.days|tojson }}.map(d=>d.slice(5)), datasets:[{data:{{ k.rev_series|tojson }}, borderColor:green, backgroundColor:'rgba(31,157,85,.12)', fill:true, tension:.3, pointRadius:2}]}, options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}});
-new Chart(document.getElementById('seg'), {type:'doughnut', data:{labels:{{ k.seg_labels|tojson }}, datasets:[{data:{{ k.seg_values|tojson }}, backgroundColor:['#1f9d55','#2f6fde','#f0a202','#9aa5b1']}]}, options:{maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}}});
-new Chart(document.getElementById('cat'), {type:'bar', data:{labels:{{ k.cat_labels|tojson }}, datasets:[{data:{{ k.cat_values|tojson }}, backgroundColor:green, borderRadius:4}]}, options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{ticks:{autoSkip:false}}}}});
+const rev = new Chart(document.getElementById('rev'), {type:'line',
+  data:{labels:{{ k.days|tojson }}.map(d=>d.slice(5)), datasets:[{data:{{ k.rev_series|tojson }}, borderColor:tok('--color-accent'), borderWidth:2, pointRadius:0, pointHoverRadius:4, tension:0, fill:false}]},
+  options:{maintainAspectRatio:false, animation:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>fmt(c.parsed.y)}}},
+    scales:{x:{grid:{display:false}, border:{color:tok('--color-rule-2')}}, y:{beginAtZero:true, grid:{color:tok('--color-rule')}, border:{display:false}, ticks:{callback:v=>(v/1000)+'k'}}}}});
 setInterval(async () => {
   const r = await fetch("{{ url_for('kpis_api') }}"); if (!r.ok) return; const k = await r.json();
   document.getElementById('k1').textContent = fmt(k.rev_today); document.getElementById('k1b').textContent = fmt(k.rev30);
   document.getElementById('k2').textContent = k.n_today; document.getElementById('k2b').textContent = k.in_progress;
   document.getElementById('k3').textContent = fmt(k.aov); document.getElementById('k4').textContent = k.low.length;
-  document.getElementById('k4b').textContent = k.low.slice(0,3).map(p => `${p.emoji} ${p.name} (${p.stock})`).join(' ');
+  document.getElementById('k4').classList.toggle('stat__value--accent', k.low.length > 0);
+  document.getElementById('k4b').textContent = k.low.slice(0,3).map(p => `${p.name} (${p.stock})`).join(', ');
   rev.data.datasets[0].data = k.rev_series; rev.update();
 }, 10000);
 </script>

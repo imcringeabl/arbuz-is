@@ -1,12 +1,15 @@
-{% extends "base.html" %}{% block content %}
-<h4>My orders</h4>
-<div class="card">
-<div class="list-group list-group-flush">
+{% extends "base.html" %}{% block title %}My orders, Arbuz IS{% endblock %}{% block content %}
+<div class="narrow">
+<div class="head"><h1>My orders</h1></div>
+{% if orders %}
+<div class="table-wrap"><table>
+<thead><tr><th>Order</th><th>Placed</th><th>Status</th><th class="num">Total</th></tr></thead>
+<tbody>
 {% for o in orders %}
-  <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{{ url_for('order_track', oid=o.id) }}">
-    <div><b>#{{ o.id }}</b> <span class="small text-muted">{{ o.created_at[:16] }}</span></div>
-    <div><span class="badge {{ 'bg-success' if o.status=='Delivered' else 'bg-primary' }} badge-status">{{ o.status }}</span> <span class="ms-2">{{ o.total|kzt }}</span></div>
-  </a>
-{% else %}<div class="list-group-item">No orders yet.</div>{% endfor %}
-</div></div>
+<tr><td><a href="{{ url_for('order_track', oid=o.id) }}" class="num">#{{ o.id }}</a></td><td class="mono small">{{ o.created_at[:16] }}</td>
+<td><span class="tag {{ 'tag--done' if o.status=='Delivered' else 'tag--accent' }}">{{ o.status }}</span></td><td class="num">{{ o.total|kzt }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">No orders yet. <a href="{{ url_for('shop') }}">Start shopping</a></p>{% endif %}
+</div>
 {% endblock %}

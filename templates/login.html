@@ -1,21 +1,20 @@
-{% extends "base.html" %}{% block content %}
-<div class="row justify-content-center"><div class="col-md-5">
-<div class="card p-4">
-  <h4 class="mb-3">Log in</h4>
-  <form method="post">{{ csrf() }}
-    <input class="form-control mb-2" name="email" type="email" placeholder="Email" required>
-    <input class="form-control mb-3" name="password" type="password" placeholder="Password" required>
-    <button class="btn btn-brand w-100">Log in</button>
+{% extends "base.html" %}{% block title %}Log in to Arbuz IS{% endblock %}{% block content %}
+<div class="auth">
+  <h1>Log in</h1>
+  <form method="post" class="sheet">{{ csrf() }}
+    <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn--primary btn--block" type="submit">Log in</button>
+    <p class="small"><a href="{{ url_for('register') }}">New customer? Create an account</a></p>
   </form>
-  <a class="small mt-3 d-block" href="{{ url_for('register') }}">New customer? Create an account</a>
+  <div class="section-title"><h2>Demo accounts</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead>
+    <tbody>
+    <tr><td>Customer</td><td class="small">aigerim.akhmetova@mail.kz</td><td class="mono">customer123</td></tr>
+    <tr><td>Staff</td><td class="small">staff@arbuz.kz</td><td class="mono">staff123</td></tr>
+    <tr><td>Manager</td><td class="small">manager@arbuz.kz</td><td class="mono">manager123</td></tr>
+    </tbody>
+  </table></div>
 </div>
-<div class="card p-3 mt-3 small">
-  <b>Demo accounts</b>
-  <table class="table table-sm mb-0 mt-2">
-    <tr><td>Customer</td><td>aigerim.akhmetova@mail.kz</td><td>customer123</td></tr>
-    <tr><td>Staff</td><td>staff@arbuz.kz</td><td>staff123</td></tr>
-    <tr><td>Manager</td><td>manager@arbuz.kz</td><td>manager123</td></tr>
-  </table>
-</div>
-</div></div>
 {% endblock %}

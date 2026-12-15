@@ -1,31 +1,31 @@
-{% extends "base.html" %}{% block content %}
-<h4>CRM</h4>
-<div class="row g-3 mb-3">
-{% for s, desc in [('VIP','spent 300 000 ₸+ in 90 days'),('Regular','orders regularly'),('New','joined < 30 days or 1 order'),('Sleeping','no orders for 30+ days')] %}
-  <div class="col-6 col-md-3"><a class="text-decoration-none text-dark" href="{{ url_for('crm', seg=s) }}"><div class="card p-3 {{ 'border border-success' if seg==s }}">
-    <div class="small text-muted">{{ s }}</div><div class="fs-3 fw-bold">{{ counts.get(s,0) }}</div><div class="small text-muted">{{ desc }}</div></div></a></div>
+{% extends "base.html" %}{% block title %}CRM, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>Customers</h1><p>Segments update from order history on every visit.</p></div>
+<nav class="segments" aria-label="Segments">
+{% for s, desc in [('VIP','Spent 300 000 ₸ or more in 90 days'),('Regular','Orders regularly'),('New','Joined under 30 days ago or 1 order'),('Sleeping','No orders for 30 days or more')] %}
+  <a class="segment" href="{{ url_for('crm', seg=s) }}" {% if seg==s %}aria-current="true"{% endif %}><span class="segment__name">{{ s }}</span><span class="segment__n">{{ counts.get(s,0) }}</span><span class="segment__rule">{{ desc }}</span></a>
 {% endfor %}
-</div>
-<div class="card p-3 mb-3">
-<h6>Automatic promotions</h6>
+</nav>
+<div class="section-title"><h2>Automatic promotions</h2></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Segment</th><th>Offer</th><th>Code</th><th class="num">Used</th><th class="num">Discount given</th><th>Status</th></tr></thead>
+<tbody>
 {% for p in promos %}
-<div class="d-flex justify-content-between align-items-center border-bottom py-2">
-  <div><span class="badge bg-success">{{ p.segment }}</span> <b>{{ p.title }}</b>{% if p.code %} <code>{{ p.code }}</code>{% endif %}
-  <div class="small text-muted">Applied automatically at checkout for every {{ p.segment }} customer. Used: {{ usage.get(p.code,(0,0))[0] }} times, discount given {{ usage.get(p.code,(0,0))[1]|kzt }}</div></div>
-  <form method="post" action="{{ url_for('promo_toggle', pid=p.id) }}">{{ csrf() }}<button class="btn btn-sm {{ 'btn-success' if p.active else 'btn-outline-secondary' }}">{{ 'Active' if p.active else 'Off' }}</button></form>
-</div>
+<tr><td>{{ p.segment }}</td><td>{{ p.title }}<span class="sub">Applied at checkout for every {{ p.segment }} customer</span></td><td class="num">{{ p.code }}</td>
+<td class="num">{{ usage.get(p.code,(0,0))[0] }}</td><td class="num">{{ usage.get(p.code,(0,0))[1]|kzt }}</td>
+<td><form method="post" action="{{ url_for('promo_toggle', pid=p.id) }}">{{ csrf() }}<button class="btn btn--small " type="submit" aria-pressed="{{ 'true' if p.active else 'false' }}">{{ 'On' if p.active else 'Off' }}</button></form></td></tr>
 {% endfor %}
-</div>
-<div class="card table-responsive">
-<table class="table table-sm table-hover mb-0">
-<thead><tr><th>Customer</th><th>Segment</th><th>District</th><th>Orders</th><th>Total spent</th><th>Last order</th></tr></thead>
+</tbody></table></div>
+<div class="section-title"><h2>{{ seg ~ ' customers' if seg else 'All customers' }}</h2>{% if seg %}<a class="small" href="{{ url_for('crm') }}">Show all</a>{% endif %}</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Customer</th><th>Segment</th><th>District</th><th class="num">Orders</th><th class="num">Total spent</th><th class="num">Last order</th></tr></thead>
+<tbody>
 {% for c in rows %}
-<tr onclick="location='{{ url_for('customer_detail', cid=c.id) }}'" style="cursor:pointer">
-  <td>{{ c.name }}<div class="small text-muted">{{ c.phone }}</div></td>
-  <td><span class="badge {{ {'VIP':'bg-success','Regular':'bg-primary','New':'bg-warning text-dark','Sleeping':'bg-secondary'}[c.segment] }}">{{ c.segment }}</span></td>
-  <td>{{ c.district }}</td><td>{{ c.n_orders }}</td><td>{{ c.spent|kzt }}</td>
-  <td>{% if c.last_order %}{{ c.last_order[:10] }} <span class="small text-muted">({{ c.days_since }} d ago)</span>{% else %}—{% endif %}</td>
+<tr class="is-link" onclick="location='{{ url_for('customer_detail', cid=c.id) }}'">
+  <td><a href="{{ url_for('customer_detail', cid=c.id) }}">{{ c.name }}</a><span class="sub num">{{ c.phone }}</span></td>
+  <td><span class="tag {{ 'tag--accent' if c.segment=='Sleeping' }}">{{ c.segment }}</span></td>
+  <td>{{ c.district }}</td><td class="num">{{ c.n_orders }}</td><td class="num">{{ c.spent|kzt }}</td>
+  <td class="num">{% if c.last_order %}{{ c.last_order[:10] }}<span class="sub">{{ c.days_since }} d ago</span>{% else %}none{% endif %}</td>
 </tr>
-{% endfor %}
-</table></div>
+{% else %}<tr><td colspan="6" class="empty">No customers in this segment.</td></tr>{% endfor %}
+</tbody></table></div>
 {% endblock %}

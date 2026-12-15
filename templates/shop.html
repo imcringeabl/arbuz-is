@@ -1,34 +1,38 @@
-{% extends "base.html" %}{% block content %}
+{% extends "base.html" %}{% block title %}Shop, Arbuz IS{% endblock %}{% block content %}
 {% if promo %}
-<div class="alert alert-success py-2">🎁 <b>{{ promo.title }}</b> — applied automatically at checkout{% if promo.code %} (code {{ promo.code }}){% endif %}.</div>
+<div class="promo"><span><b>{{ promo.title }}.</b> Applied automatically at checkout.</span>{% if promo.code %}<span class="num">{{ promo.code }}</span>{% endif %}</div>
 {% endif %}
-<form class="d-flex gap-2 mb-3" method="get">
-  <input class="form-control" name="q" value="{{ q }}" placeholder="Search products">
-  {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
-  <button class="btn btn-brand">Search</button>
-</form>
-<div class="d-flex flex-wrap gap-2 mb-3">
-  <a class="btn btn-sm {{ 'btn-brand' if not cat else 'btn-outline-secondary' }}" href="{{ url_for('shop') }}">All</a>
-  {% for c in cats %}<a class="btn btn-sm {{ 'btn-brand' if c==cat else 'btn-outline-secondary' }}" href="{{ url_for('shop', cat=c) }}">{{ c }}</a>{% endfor %}
+<div class="head">
+  <h1>Groceries, delivered today</h1>
+  <form class="row search" method="get" role="search">
+    <label class="visually-hidden" for="q">Search products</label>
+    <input class="input" id="q" name="q" type="search" value="{{ q }}" placeholder="Search products">
+    {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
+    <button class="btn" type="submit">Search</button>
+  </form>
 </div>
-<div class="row g-3">
+<nav class="filters" aria-label="Categories">
+  <a href="{{ url_for('shop') }}" {% if not cat %}aria-current="true"{% endif %}>All</a>
+  {% for c in cats %}<a href="{{ url_for('shop', cat=c) }}" {% if c==cat %}aria-current="true"{% endif %}>{{ c }}</a>{% endfor %}
+</nav>
+{% if products %}
+<div class="catalog">
 {% for p in products %}
-  <div class="col-6 col-md-4 col-lg-3">
-    <div class="card h-100 p-3 text-center">
-      <div class="emoji mb-2">{{ p.emoji }}</div>
-      <div class="fw-semibold">{{ p.name }}</div>
-      <div class="small text-muted">{{ p.unit }}</div>
-      <div class="fw-bold my-1">{{ p.price|kzt }}</div>
-      {% if p.stock <= 0 %}
-        <span class="badge bg-secondary">Out of stock</span>
-      {% else %}
-        {% if p.stock < p.min_stock %}<div class="small text-danger">Only {{ p.stock }} left</div>{% endif %}
-        <form method="post" action="{{ url_for('cart_add', pid=p.id) }}" class="mt-auto">{{ csrf() }}
-          <button class="btn btn-sm btn-brand w-100">Add to cart</button>
-        </form>
-      {% endif %}
-    </div>
+  <div class="item">
+    <span class="item__name">{{ p.name }}</span>
+    <span class="item__price">{{ p.price|kzt }}</span>
+    <span class="item__meta">{{ p.unit }}{% if 0 < p.stock < p.min_stock %}, <span class="low">only {{ p.stock }} left</span>{% endif %}</span>
+    {% if p.stock <= 0 %}
+      <span class="tag tag--done">Out of stock</span>
+    {% else %}
+      <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">{{ csrf() }}
+        <button class="btn btn--small" type="submit" aria-label="Add {{ p.name }} to cart">Add</button>
+      </form>
+    {% endif %}
   </div>
-{% else %}<p>No products found.</p>{% endfor %}
+{% endfor %}
 </div>
+{% else %}
+<p class="empty">Nothing matches “{{ q }}”. <a href="{{ url_for('shop') }}">Show all products</a></p>
+{% endif %}
 {% endblock %}

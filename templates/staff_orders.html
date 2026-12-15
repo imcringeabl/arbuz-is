@@ -1,27 +1,26 @@
-{% extends "base.html" %}{% block content %}
-<h4>Order process</h4>
-<p class="small text-muted">New → Paid → Packing → On the way → Delivered. Move each order to the next step.</p>
-<div class="row g-3">
+{% extends "base.html" %}{% block title %}Order process, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>Order process</h1><p>New, paid, packing, on the way, delivered. Move each order one step forward.</p></div>
+<div class="board">
 {% for st, orders in board.items() %}
-  <div class="col-md-4">
-    <div class="card p-2 h-100">
-      <h6 class="p-2 mb-0">{{ st }} <span class="badge bg-secondary">{{ orders|length }}</span></h6>
-      {% for o in orders %}
-      <div class="border rounded p-2 m-1 bg-white">
-        <div class="d-flex justify-content-between"><a href="{{ url_for('order_track', oid=o.id) }}"><b>#{{ o.id }}</b></a><span class="small text-muted">{{ o.created_at[11:16] }}</span></div>
-        <div class="small">{{ o.cname }} · {{ o.n }} items · {{ o.total|kzt }}</div>
-        <form method="post" action="{{ url_for('order_next', oid=o.id) }}" class="mt-1">{{ csrf() }}
-          <button class="btn btn-sm btn-brand w-100">{{ {'Paid':'Start packing','Packing':'Hand to courier','On the way':'Mark delivered'}[st] }} →</button>
-        </form>
-      </div>
-      {% else %}<div class="small text-muted p-2">Empty</div>{% endfor %}
+  <section class="lane" aria-labelledby="lane-{{ loop.index }}">
+    <div class="lane__head"><h2 id="lane-{{ loop.index }}">{{ st }}</h2><span class="num small muted">{{ orders|length }}</span></div>
+    {% for o in orders %}
+    <div class="ticket">
+      <div class="ticket__top"><a class="num" href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a><span class="num small muted">{{ o.created_at[11:16] }}</span></div>
+      <span class="ticket__meta">{{ o.cname }}, <span class="num">{{ o.n }}</span> items, <span class="num">{{ o.total|kzt }}</span></span>
+      <form method="post" action="{{ url_for('order_next', oid=o.id) }}">{{ csrf() }}
+        <button class="btn btn--small btn--block" type="submit">{{ {'Paid':'Start packing','Packing':'Hand to courier','On the way':'Mark delivered'}[st] }}</button>
+      </form>
     </div>
-  </div>
+    {% else %}<p class="empty small">No orders here right now.</p>{% endfor %}
+  </section>
 {% endfor %}
 </div>
-<h6 class="mt-4">Recently delivered</h6>
-<div class="card"><table class="table table-sm mb-0">
-{% for o in delivered %}<tr><td><a href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.cname }}</td><td>{{ o.created_at[:16] }}</td><td>{{ o.total|kzt }}</td></tr>{% endfor %}
-</table></div>
+<div class="section-title"><h2>Recently delivered</h2></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th class="num">Total</th></tr></thead>
+<tbody>
+{% for o in delivered %}<tr><td><a class="num" href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.cname }}</td><td class="mono small">{{ o.created_at[:16] }}</td><td class="num">{{ o.total|kzt }}</td></tr>{% endfor %}
+</tbody></table></div>
 {% endblock %}
 {% block scripts %}<script>setTimeout(() => location.reload(), 20000);</script>{% endblock %}
