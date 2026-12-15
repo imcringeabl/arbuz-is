@@ -259,7 +259,8 @@ def cart_add(pid):
     else:
         cart[str(pid)] = qty
     session["cart"] = cart
-    return redirect(request.referrer or url_for("shop"))
+    back = (request.referrer or url_for("shop")).split("#")[0]
+    return redirect(back + f"#p{pid}" if "/shop" in back else back)
 
 
 @app.route("/cart")
