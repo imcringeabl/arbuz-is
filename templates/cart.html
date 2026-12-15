@@ -8,6 +8,7 @@
   <div class="lines">
   {% for l in c.lines %}
     <div class="line">
+      {% set img = product_img(l.p.name) %}{% if img %}<img class="thumb" src="{{ img }}" alt="" width="56" height="56">{% else %}<span class="thumb"></span>{% endif %}
       <div><span class="item__name">{{ l.p.name }}</span><span class="item__meta block">{{ l.p.price|kzt }}, {{ l.p.unit }}</span>
         {% if not l.ok %}<span class="item__meta"><span class="low">Only {{ l.p.stock }} in stock</span></span>{% endif %}</div>
       <div class="qty">

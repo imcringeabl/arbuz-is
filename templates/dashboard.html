@@ -37,7 +37,7 @@ Chart.defaults.font.family = tok('--font-outlier');
 Chart.defaults.color = tok('--color-muted');
 const fmt = v => Math.round(v).toLocaleString('ru-RU') + ' ₸';
 const rev = new Chart(document.getElementById('rev'), {type:'line',
-  data:{labels:{{ k.days|tojson }}.map(d=>d.slice(5)), datasets:[{data:{{ k.rev_series|tojson }}, borderColor:tok('--color-accent'), borderWidth:2, pointRadius:0, pointHoverRadius:4, tension:0, fill:false}]},
+  data:{labels:{{ k.days|tojson }}.map(d=>d.slice(5)), datasets:[{data:{{ k.rev_series|tojson }}, borderColor:tok('--color-accent'), backgroundColor:tok('--color-soft'), borderWidth:2.5, pointRadius:0, pointHoverRadius:4, tension:0.35, fill:true}]},
   options:{maintainAspectRatio:false, animation:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>fmt(c.parsed.y)}}},
     scales:{x:{grid:{display:false}, border:{color:tok('--color-rule-2')}}, y:{beginAtZero:true, grid:{color:tok('--color-rule')}, border:{display:false}, ticks:{callback:v=>(v/1000)+'k'}}}}});
 setInterval(async () => {

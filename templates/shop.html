@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% block title %}Shop, Arbuz IS{% endblock %}{% block content %}
 {% if promo %}
-<div class="promo"><span><b>{{ promo.title }}.</b> Applied automatically at checkout.</span>{% if promo.code %}<span class="num">{{ promo.code }}</span>{% endif %}</div>
+<div class="promo"><span><b>{{ promo.title }}</b> Applied automatically at checkout.</span>{% if promo.code %}<span class="num">{{ promo.code }}</span>{% endif %}</div>
 {% endif %}
 <div class="head">
-  <h1>Groceries, delivered today</h1>
+  <div><h1>Fresh groceries, delivered today</h1><p>Fruit, vegetables, dairy and more from local farms and suppliers.</p></div>
   <form class="row search" method="get" role="search">
     <label class="visually-hidden" for="q">Search products</label>
     <input class="input" id="q" name="q" type="search" value="{{ q }}" placeholder="Search products">
@@ -18,18 +18,26 @@
 {% if products %}
 <div class="catalog">
 {% for p in products %}
-  <div class="item">
-    <span class="item__name">{{ p.name }}</span>
-    <span class="item__price">{{ p.price|kzt }}</span>
-    <span class="item__meta">{{ p.unit }}{% if 0 < p.stock < p.min_stock %}, <span class="low">only {{ p.stock }} left</span>{% endif %}</span>
-    {% if p.stock <= 0 %}
-      <span class="tag tag--done">Out of stock</span>
-    {% else %}
-      <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">{{ csrf() }}
-        <button class="btn btn--small" type="submit" aria-label="Add {{ p.name }} to cart">Add</button>
-      </form>
-    {% endif %}
-  </div>
+  {% set img = product_img(p.name) %}
+  <article class="card">
+    <div class="card__img">
+      {% if img %}<img src="{{ img }}" alt="" width="500" height="375" loading="lazy">{% else %}<span class="card__ph" aria-hidden="true">{{ p.name[0] }}</span>{% endif %}
+      {% if p.stock <= 0 %}<span class="tag tag--done card__badge">Out of stock</span>
+      {% elif p.stock < p.min_stock %}<span class="tag tag--warn card__badge">Only {{ p.stock }} left</span>{% endif %}
+    </div>
+    <div class="card__body">
+      <h2 class="card__name">{{ p.name }}</h2>
+      <span class="card__unit">{{ p.unit }}</span>
+      <div class="card__foot">
+        <span class="card__price">{{ p.price|kzt }}</span>
+        {% if p.stock > 0 %}
+        <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">{{ csrf() }}
+          <button class="btn btn--primary btn--small" type="submit" aria-label="Add {{ p.name }} to cart">Add to cart</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </article>
 {% endfor %}
 </div>
 {% else %}

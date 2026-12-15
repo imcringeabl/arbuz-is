@@ -1,0 +1,157 @@
+{
+ "Watermelon": {
+  "file": "img/products/watermelon.jpg",
+  "source": "https://en.wikipedia.org/wiki/Watermelon",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/500px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Melon Torpeda": {
+  "file": "img/products/melon-torpeda.jpg",
+  "source": "https://en.wikipedia.org/wiki/Cantaloupe",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Meloen_vrucht_met_bloem.jpg/500px-Meloen_vrucht_met_bloem.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Apples Aport": {
+  "file": "img/products/apples-aport.jpg",
+  "source": "https://en.wikipedia.org/wiki/Aport_(apple)",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Almaty_Aport.jpg/500px-Almaty_Aport.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Bananas": {
+  "file": "img/products/bananas.jpg",
+  "source": "https://en.wikipedia.org/wiki/Banana",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bananavarieties.jpg/500px-Bananavarieties.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Oranges": {
+  "file": "img/products/oranges.jpg",
+  "source": "https://en.wikipedia.org/wiki/Orange_(fruit)",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Oranges_-_whole-halved-segment.jpg/500px-Oranges_-_whole-halved-segment.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Grapes": {
+  "file": "img/products/grapes.jpg",
+  "source": "https://en.wikipedia.org/wiki/Grape",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Grapes%2C_Rostov-on-Don%2C_Russia.jpg/500px-Grapes%2C_Rostov-on-Don%2C_Russia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Tomatoes": {
+  "file": "img/products/tomatoes.jpg",
+  "source": "https://en.wikipedia.org/wiki/Tomato",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/500px-Tomato_je.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Cucumbers": {
+  "file": "img/products/cucumbers.jpg",
+  "source": "https://en.wikipedia.org/wiki/Cucumber",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/500px-ARS_cucumber.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Potatoes": {
+  "file": "img/products/potatoes.jpg",
+  "source": "https://en.wikipedia.org/wiki/Potato",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/500px-Patates.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Onions": {
+  "file": "img/products/onions.jpg",
+  "source": "https://en.wikipedia.org/wiki/Onion",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/500px-Mixed_onions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Carrots": {
+  "file": "img/products/carrots.jpg",
+  "source": "https://en.wikipedia.org/wiki/Carrot",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/500px-Vegetable-Carrot-Bundle-wStalks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Bell Pepper": {
+  "file": "img/products/bell-pepper.jpg",
+  "source": "https://en.wikipedia.org/wiki/Bell_pepper",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Green-Yellow-Red-Pepper-2009.jpg/500px-Green-Yellow-Red-Pepper-2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Milk 2.5%": {
+  "file": "img/products/milk-25.jpg",
+  "source": "https://en.wikipedia.org/wiki/Milk",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glass_of_Milk_%2833657535532%29.jpg/500px-Glass_of_Milk_%2833657535532%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Kefir 3.2%": {
+  "file": "img/products/kefir-32.jpg",
+  "source": "https://en.wikipedia.org/wiki/Kefir",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kefir_in_a_glass.JPG/500px-Kefir_in_a_glass.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Eggs C1": {
+  "file": "img/products/eggs-c1.jpg",
+  "source": "https://en.wikipedia.org/wiki/Eggs_as_food",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Huevo_frito.jpg/500px-Huevo_frito.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Bread Baton": {
+  "file": "img/products/bread-baton.jpg",
+  "source": "https://en.wikipedia.org/wiki/Baguette",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Baguettes%2C_Paris%2C_France_-_panoramio.jpg/500px-Baguettes%2C_Paris%2C_France_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Tandyr Nan": {
+  "file": "img/products/tandyr-nan.jpg",
+  "source": "https://en.wikipedia.org/wiki/Tandyr_nan",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Taj_Lepeshki.jpg/500px-Taj_Lepeshki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Chicken Fillet": {
+  "file": "img/products/chicken-fillet.jpg",
+  "source": "https://en.wikipedia.org/wiki/Chicken_as_food",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Chickens_in_market.jpg/500px-Chickens_in_market.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Water Tau 5L": {
+  "file": "img/products/water-tau-5l.jpg",
+  "source": "https://en.wikipedia.org/wiki/Bottled_water",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Water_Bottle_%2851308317077%29.jpg/500px-Water_Bottle_%2851308317077%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Apple Juice": {
+  "file": "img/products/apple-juice.jpg",
+  "source": "https://en.wikipedia.org/wiki/Apple_juice",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Apfelsaft_im_Glas.jpg/500px-Apfelsaft_im_Glas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Rice Lazer": {
+  "file": "img/products/rice-lazer.jpg",
+  "source": "https://en.wikipedia.org/wiki/Rice",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg/500px-20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Honey Esik": {
+  "file": "img/products/honey-esik.jpg",
+  "source": "https://en.wikipedia.org/wiki/Honey",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/500px-Runny_hunny.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Beef Tenderloin": {
+  "file": "img/products/beef-tenderloin.jpg",
+  "source": "https://en.wikipedia.org/wiki/Beef_tenderloin",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/BeefCutTenderloin.png/500px-BeefCutTenderloin.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Kazy": {
+  "file": "img/products/kazy.jpg",
+  "source": "https://en.wikipedia.org/wiki/Kazy",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Kazy_2018-10-26-23_59_Sentinel-2_L2A.jpg/500px-Kazy_2018-10-26-23_59_Sentinel-2_L2A.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Salmon Steak": {
+  "file": "img/products/salmon-steak.jpg",
+  "source": "https://en.wikipedia.org/wiki/Salmon_as_food",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Sashimi_-_Maguro_Restaurant%2C_Bangna%2C_Bangkok_%2844856596864%29.jpg/500px-Sashimi_-_Maguro_Restaurant%2C_Bangna%2C_Bangkok_%2844856596864%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Flour Altyn Dan": {
+  "file": "img/products/flour-altyn-dan.jpg",
+  "source": "https://en.wikipedia.org/wiki/Flour",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Soy_powder.jpg/500px-Soy_powder.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Sunflower Oil": {
+  "file": "img/products/sunflower-oil.jpg",
+  "source": "https://en.wikipedia.org/wiki/Sunflower_oil",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/OleicSunflowerOil.png/500px-OleicSunflowerOil.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Cheese Gouda": {
+  "file": "img/products/cheese-gouda.jpg",
+  "source": "https://en.wikipedia.org/wiki/Gouda_cheese",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chesses_gouda_affinage.JPG/500px-Chesses_gouda_affinage.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Baursak": {
+  "file": "img/products/baursak.jpg",
+  "source": "https://en.wikipedia.org/wiki/Boortsog",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Boortsog.JPG/500px-Boortsog.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Black Tea Pialka": {
+  "file": "img/products/black-tea-pialka.jpg",
+  "source": "https://en.wikipedia.org/wiki/Black_tea",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Cup_of_black_tea.JPG/500px-Cup_of_black_tea.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Buckwheat": {
+  "file": "img/products/buckwheat.jpg",
+  "source": "https://en.wikipedia.org/wiki/Buckwheat",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Japanese_Buckwheat_Flower.JPG/500px-Japanese_Buckwheat_Flower.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ }
+}

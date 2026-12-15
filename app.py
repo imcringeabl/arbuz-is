@@ -87,6 +87,29 @@ def inject():
     }
 
 
+IMG_DIR = os.path.join(os.path.dirname(__file__), "static", "img", "products")
+
+
+def product_slug(name):
+    return name.lower().replace(" ", "-").replace("%", "").replace(".", "")
+
+
+@app.template_global()
+def product_img(name):
+    fn = product_slug(name) + ".jpg"
+    if os.path.exists(os.path.join(IMG_DIR, fn)):
+        return url_for("static", filename="img/products/" + fn)
+    return None
+
+
+@app.route("/credits")
+def credits():
+    import json
+    path = os.path.join(IMG_DIR, "credits.json")
+    data = json.load(open(path)) if os.path.exists(path) else {}
+    return render_template("credits.html", data=sorted(data.items()))
+
+
 @app.template_filter("kzt")
 def kzt(v):
     return f"{int(v or 0):,}".replace(",", " ") + " ₸"

@@ -8,14 +8,17 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(84% 0.012 245); --color-paper-2: oklch(81% 0.012 245); --color-paper-3: oklch(77% 0.012 245);
-  --color-ink: oklch(16% 0.020 245); --color-ink-2: oklch(24% 0.018 245); --color-muted: oklch(38% 0.016 245);
-  --color-rule: oklch(73% 0.013 240); --color-rule-2: oklch(32% 0.018 240);
-  --color-accent: oklch(45% 0.180 350); --color-accent-2: oklch(37% 0.160 350); --color-accent-ink: oklch(97% 0.006 245); --color-focus: oklch(46% 0.190 350);
-  --color-sheet: oklch(93.5% 0.008 245);
-  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Newsreader", ui-serif, Georgia, serif;
-  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
-  --radius-card: 0; --radius-pill: 2px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: none;
-  --tracking-display: -0.02em; --display-weight: 600;
+  --color-paper: #F4F8F1; --color-paper-2: #E9F3E4; --color-paper-3: #DCEBD5;
+  --color-ink: #16352A; --color-ink-2: #2B4A3C; --color-muted: #5A6E63;
+  --color-rule: #DDE7D8; --color-rule-2: #B9CDB2;
+  --color-accent: #15803D; --color-accent-2: #116632; --color-accent-ink: #FFFFFF; --color-focus: #15803D;
+  --color-soft: #DCF5E3; --color-melon: #C8323A; --color-melon-soft: #FDE8E8;
+  --color-sheet: #FFFFFF;
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 18px; --radius-pill: 999px; --radius-input: 12px; --rule-hair: 1px; --rule-bar: 2px;
+  --shadow-card: 0 1px 2px rgba(22, 53, 42, 0.06), 0 6px 20px rgba(22, 53, 42, 0.06);
+  --shadow-lift: 0 2px 4px rgba(22, 53, 42, 0.08), 0 12px 28px rgba(22, 53, 42, 0.10);
+  --tracking-display: -0.01em; --display-weight: 600;
 }
