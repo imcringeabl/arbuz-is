@@ -40,6 +40,10 @@ Then open http://localhost:5000. On the first start the database `arbuz.db` is c
 
 Test cards: `4242 4242 4242 4242` pays, `4000 0000 0000 0002` is declined. No real money is used.
 
+The home page opens the shop without logging in. A guest can browse and fill the cart; the system asks to log in or register only at checkout, and the cart is kept after login.
+
+**Languages:** English, Russian and Kazakh. Switch with **EN / RU / KZ** in the top right corner; the choice is kept for the session. Product names, units, statuses and messages are translated too.
+
 ## How to test it (the demo story, about 5 minutes)
 
 1. **Manager** (laptop): open **Dashboard**, note *Orders today* and *Products below minimum*.
@@ -59,7 +63,7 @@ Test cards: `4242 4242 4242 4242` pays, `4000 0000 0000 0002` is declined. No re
 | Main business process (10) | New → Paid → Packing → On the way → Delivered, every step logged with time and user | `order_next()`, Staff → Order process |
 | Supply chain (3) | Low-stock alert, reorder suggestion, purchase orders, supplier list with delivery times | `supply()`, `create_po()`, `po_receive()` |
 | CRM (4) | Segments VIP / Regular / New / Sleeping, order history per customer, automatic 15% promo for Sleeping, free delivery for VIP | `customer_stats()`, `price_cart()`, Manager → CRM |
-| Customer screens (6) | Catalog with photos, cart with quantity stepper, test payment, live order tracking; mobile layout | `shop()`, `cart()`, `checkout()`, `order_track()` |
+| Customer screens (6) | Catalog with photos open to guests, cart with quantity stepper, login only at checkout, test payment, live order tracking; mobile layout; English, Russian and Kazakh | `shop()`, `cart()`, `checkout()`, `order_track()` |
 | Dashboard (11) | Revenue today, orders today, average order, products below minimum, each with the decision it supports; 30-day revenue chart | `kpis()`, Manager → Dashboard |
 | AI feature (13) | 7-day demand forecast per product (trend + weekday seasonality), accuracy checked on the last 7 days, feeds reorder quantities | `ai.py`, Manager → AI forecast |
 | Users and roles (1) | Login with hashed passwords; customer, staff and manager see different screens and get “no access” elsewhere | `role_required()` in `app.py` |
@@ -73,6 +77,7 @@ Python 3, Flask, SQLite, NumPy for the forecast, Chart.js for charts, plain HTML
 ```
 app.py            routes for all roles, CRM segments, checkout, KPIs
 ai.py             demand forecast and reorder logic
+i18n.py           English, Russian and Kazakh interface texts
 db.py             database schema and demo data
 templates/        pages
 static/           styles and product photos

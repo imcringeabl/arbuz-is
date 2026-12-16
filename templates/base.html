@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ 'kk' if lang=='kk' else lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,46 +14,52 @@
 {% set ep = request.endpoint %}
 <header class="bar">
   <div class="container bar__in">
-    <a class="wordmark" href="{{ url_for('index') }}" aria-label="Arbuz IS, home"><span class="wordmark__dot" aria-hidden="true"></span>Arbuz <span>IS</span></a>
-    {% if me %}
-    <nav class="tabs" aria-label="Main">
+    <a class="wordmark" href="{{ url_for('index') }}" aria-label="{{ _('Arbuz IS, home') }}"><span class="wordmark__dot" aria-hidden="true"></span>Arbuz <span>IS</span></a>
+    {% if not me %}
+    <nav class="tabs" aria-label="{{ _('Main') }}">
+      <a href="{{ url_for('shop') }}" {% if ep == 'shop' %}aria-current="page"{% endif %}>{{ _('Shop') }}</a>
+      <a href="{{ url_for('cart') }}" {% if ep in ('cart','checkout') %}aria-current="page"{% endif %}>{{ _('Cart') }} <span class="count">{{ cart_count }}</span></a>
+    </nav>
+    <div class="who"><a href="{{ url_for('login') }}">{{ _('Log in') }}</a><a href="{{ url_for('register') }}">{{ _('Create account') }}</a>{% include "_lang.html" %}</div>
+    {% else %}
+    <nav class="tabs" aria-label="{{ _('Main') }}">
       {% if me.role == 'customer' %}
-        <a href="{{ url_for('shop') }}" {% if ep == 'shop' %}aria-current="page"{% endif %}>Shop</a>
-        <a href="{{ url_for('cart') }}" {% if ep in ('cart','checkout') %}aria-current="page"{% endif %}>Cart <span class="count" aria-label="{{ cart_count }} items">{{ cart_count }}</span></a>
-        <a href="{{ url_for('my_orders') }}" {% if ep in ('my_orders','order_track') %}aria-current="page"{% endif %}>My orders</a>
+        <a href="{{ url_for('shop') }}" {% if ep == 'shop' %}aria-current="page"{% endif %}>{{ _('Shop') }}</a>
+        <a href="{{ url_for('cart') }}" {% if ep in ('cart','checkout') %}aria-current="page"{% endif %}>{{ _('Cart') }} <span class="count" aria-label="{{ cart_count }}">{{ cart_count }}</span></a>
+        <a href="{{ url_for('my_orders') }}" {% if ep in ('my_orders','order_track') %}aria-current="page"{% endif %}>{{ _('My orders') }}</a>
       {% endif %}
       {% if me.role == 'manager' %}
-        <a href="{{ url_for('dashboard') }}" {% if ep == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+        <a href="{{ url_for('dashboard') }}" {% if ep == 'dashboard' %}aria-current="page"{% endif %}>{{ _('Dashboard') }}</a>
       {% endif %}
       {% if me.role in ('staff','manager') %}
-        <a href="{{ url_for('staff_orders') }}" {% if ep == 'staff_orders' %}aria-current="page"{% endif %}>Order process</a>
-        <a href="{{ url_for('stock') }}" {% if ep == 'stock' %}aria-current="page"{% endif %}>Stock{% if low_count %} <span class="count count--warn" aria-label="{{ low_count }} low">{{ low_count }} low</span>{% endif %}</a>
+        <a href="{{ url_for('staff_orders') }}" {% if ep == 'staff_orders' %}aria-current="page"{% endif %}>{{ _('Order process') }}</a>
+        <a href="{{ url_for('stock') }}" {% if ep == 'stock' %}aria-current="page"{% endif %}>{{ _('Stock') }}{% if low_count %} <span class="count count--warn">{{ low_count }} {{ _('low') }}</span>{% endif %}</a>
       {% endif %}
       {% if me.role == 'manager' %}
-        <a href="{{ url_for('supply') }}" {% if ep == 'supply' %}aria-current="page"{% endif %}>Supply chain</a>
-        <a href="{{ url_for('forecast_page') }}" {% if ep == 'forecast_page' %}aria-current="page"{% endif %}>AI forecast</a>
-        <a href="{{ url_for('crm') }}" {% if ep in ('crm','customer_detail') %}aria-current="page"{% endif %}>CRM</a>
-        <a href="{{ url_for('products') }}" {% if ep == 'products' %}aria-current="page"{% endif %}>Products</a>
-        <a href="{{ url_for('all_orders') }}" {% if ep == 'all_orders' %}aria-current="page"{% endif %}>All orders</a>
+        <a href="{{ url_for('supply') }}" {% if ep == 'supply' %}aria-current="page"{% endif %}>{{ _('Supply chain') }}</a>
+        <a href="{{ url_for('forecast_page') }}" {% if ep == 'forecast_page' %}aria-current="page"{% endif %}>{{ _('AI forecast') }}</a>
+        <a href="{{ url_for('crm') }}" {% if ep in ('crm','customer_detail') %}aria-current="page"{% endif %}>{{ _('CRM') }}</a>
+        <a href="{{ url_for('products') }}" {% if ep == 'products' %}aria-current="page"{% endif %}>{{ _('Products') }}</a>
+        <a href="{{ url_for('all_orders') }}" {% if ep == 'all_orders' %}aria-current="page"{% endif %}>{{ _('All orders') }}</a>
       {% endif %}
     </nav>
-    <div class="who"><span>{{ me.name }}<span class="role">, {{ me.role }}</span></span><a href="{{ url_for('logout') }}">Log out</a></div>
+    <div class="who"><span class="{{ 'who__name--work' if me.role != 'customer' }}" title="{{ me.name }}, {{ _(me.role) }}">{{ me.name }}<span class="role">, {{ _(me.role) }}</span></span><a href="{{ url_for('logout') }}">{{ _('Log out') }}</a>{% include "_lang.html" %}</div>
     {% endif %}
   </div>
 </header>
 <main class="container">
   {% if me and me.role in ('staff','manager') and low_count %}
   <div class="notice notice--alert" role="status">
-    <span><b>Low-stock alert:</b> {{ low_count }} product{{ 's are' if low_count != 1 else ' is' }} below minimum stock.</span>
-    <a href="{{ url_for('supply' if me.role=='manager' else 'stock') }}">Review stock</a>
+    <span><b>{{ _('Low-stock alert:') }}</b> {{ (_('{n} product is below minimum stock.') if low_count == 1 else _('{n} products are below minimum stock.')).format(n=low_count) }}</span>
+    <a href="{{ url_for('supply' if me.role=='manager' else 'stock') }}">{{ _('Review stock') }}</a>
   </div>
   {% endif %}
   {% with msgs = get_flashed_messages(with_categories=true) %}
-    {% for cat, m in msgs %}<div class="notice notice--{{ cat }}" role="status"><span>{{ m }}</span><button class="notice__close" type="button" onclick="this.parentElement.remove()">Dismiss</button></div>{% endfor %}
+    {% for cat, m in msgs %}<div class="notice notice--{{ cat }}" role="status"><span>{{ m }}</span><button class="notice__close" type="button" onclick="this.parentElement.remove()">{{ _('Dismiss') }}</button></div>{% endfor %}
   {% endwith %}
   {% block content %}{% endblock %}
 </main>
-<footer class="foot"><div class="container">KBTU student project with demo data. Not affiliated with Arbuz.kz. <a href="{{ url_for('credits') }}">Photo credits</a></div></footer>
+<footer class="foot"><div class="container">{{ _('KBTU student project with demo data. Not affiliated with Arbuz.kz.') }} <a href="{{ url_for('credits') }}">{{ _('Photo credits') }}</a></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 {% block scripts %}{% endblock %}
 </body>

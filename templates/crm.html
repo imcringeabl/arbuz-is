@@ -1,31 +1,31 @@
-{% extends "base.html" %}{% block title %}CRM, Arbuz IS{% endblock %}{% block content %}
-<div class="head"><h1>Customers</h1><p>Segments update from order history on every visit.</p></div>
-<nav class="segments" aria-label="Segments">
+{% extends "base.html" %}{% block title %}{{ _('CRM') }}, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>{{ _('Customers') }}</h1><p>{{ _('Segments update from order history on every visit.') }}</p></div>
+<nav class="segments" aria-label="{{ _('Segments') }}">
 {% for s, desc in [('VIP','Spent 300 000 ₸ or more in 90 days'),('Regular','Orders regularly'),('New','Joined under 30 days ago or 1 order'),('Sleeping','No orders for 30 days or more')] %}
-  <a class="segment" href="{{ url_for('crm', seg=s) }}" {% if seg==s %}aria-current="true"{% endif %}><span class="segment__name">{{ s }}</span><span class="segment__n">{{ counts.get(s,0) }}</span><span class="segment__rule">{{ desc }}</span></a>
+  <a class="segment" href="{{ url_for('crm', seg=s) }}" {% if seg==s %}aria-current="true"{% endif %}><span class="segment__name">{{ _(s) }}</span><span class="segment__n">{{ counts.get(s,0) }}</span><span class="segment__rule">{{ _(desc) }}</span></a>
 {% endfor %}
 </nav>
-<div class="section-title"><h2>Automatic promotions</h2></div>
+<div class="section-title"><h2>{{ _('Automatic promotions') }}</h2></div>
 <div class="table-wrap"><table>
-<thead><tr><th>Segment</th><th>Offer</th><th>Code</th><th class="num">Used</th><th class="num">Discount given</th><th>Status</th></tr></thead>
+<thead><tr><th>{{ _('Segment') }}</th><th>{{ _('Offer') }}</th><th>{{ _('Code') }}</th><th class="num">{{ _('Used') }}</th><th class="num">{{ _('Discount given') }}</th><th>{{ _('Status') }}</th></tr></thead>
 <tbody>
 {% for p in promos %}
-<tr><td>{{ p.segment }}</td><td>{{ p.title }}<span class="sub">Applied at checkout for every {{ p.segment }} customer</span></td><td class="num">{{ p.code }}</td>
+<tr><td>{{ _(p.segment) }}</td><td>{{ _(p.title) }}<span class="sub">{{ _('Applied at checkout for every {seg} customer').format(seg=_(p.segment)) }}</span></td><td class="num">{{ p.code }}</td>
 <td class="num">{{ usage.get(p.code,(0,0))[0] }}</td><td class="num">{{ usage.get(p.code,(0,0))[1]|kzt }}</td>
-<td><form method="post" action="{{ url_for('promo_toggle', pid=p.id) }}">{{ csrf() }}<button class="btn btn--small " type="submit" aria-pressed="{{ 'true' if p.active else 'false' }}">{{ 'On' if p.active else 'Off' }}</button></form></td></tr>
+<td><form method="post" action="{{ url_for('promo_toggle', pid=p.id) }}">{{ csrf() }}<button class="btn btn--small " type="submit" aria-pressed="{{ 'true' if p.active else 'false' }}">{{ _('On') if p.active else _('Off') }}</button></form></td></tr>
 {% endfor %}
 </tbody></table></div>
-<div class="section-title"><h2>{{ seg ~ ' customers' if seg else 'All customers' }}</h2>{% if seg %}<a class="small" href="{{ url_for('crm') }}">Show all</a>{% endif %}</div>
+<div class="section-title"><h2>{{ _('{seg} customers').format(seg=_(seg)) if seg else _('All customers') }}</h2>{% if seg %}<a class="small" href="{{ url_for('crm') }}">{{ _('Show all') }}</a>{% endif %}</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Customer</th><th>Segment</th><th>District</th><th class="num">Orders</th><th class="num">Total spent</th><th class="num">Last order</th></tr></thead>
+<thead><tr><th>{{ _('Customer') }}</th><th>{{ _('Segment') }}</th><th>{{ _('District') }}</th><th class="num">{{ _('Orders') }}</th><th class="num">{{ _('Total spent') }}</th><th class="num">{{ _('Last order') }}</th></tr></thead>
 <tbody>
 {% for c in rows %}
 <tr class="is-link" onclick="location='{{ url_for('customer_detail', cid=c.id) }}'">
   <td><a href="{{ url_for('customer_detail', cid=c.id) }}">{{ c.name }}</a><span class="sub num">{{ c.phone }}</span></td>
-  <td><span class="tag {{ 'tag--accent' if c.segment=='Sleeping' }}">{{ c.segment }}</span></td>
-  <td>{{ c.district }}</td><td class="num">{{ c.n_orders }}</td><td class="num">{{ c.spent|kzt }}</td>
-  <td class="num">{% if c.last_order %}{{ c.last_order[:10] }}<span class="sub">{{ c.days_since }} d ago</span>{% else %}none{% endif %}</td>
+  <td><span class="tag {{ 'tag--accent' if c.segment=='Sleeping' }}">{{ _(c.segment) }}</span></td>
+  <td>{{ _(c.district) }}</td><td class="num">{{ c.n_orders }}</td><td class="num">{{ c.spent|kzt }}</td>
+  <td class="num">{% if c.last_order %}{{ c.last_order[:10] }}<span class="sub">{{ _('{n} d ago').format(n=c.days_since) }}</span>{% else %}{{ _('none') }}{% endif %}</td>
 </tr>
-{% else %}<tr><td colspan="6" class="empty">No customers in this segment.</td></tr>{% endfor %}
+{% else %}<tr><td colspan="6" class="empty">{{ _('No customers in this segment.') }}</td></tr>{% endfor %}
 </tbody></table></div>
 {% endblock %}

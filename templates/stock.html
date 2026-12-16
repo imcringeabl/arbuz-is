@@ -1,26 +1,26 @@
-{% extends "base.html" %}{% block title %}Stock, Arbuz IS{% endblock %}{% block content %}
-<div class="head"><h1>Stock</h1><p>Sorted by how close each product is to its minimum.</p></div>
+{% extends "base.html" %}{% block title %}{{ _('Stock') }}, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>{{ _('Stock') }}</h1><p>{{ _('Sorted by how close each product is to its minimum.') }}</p></div>
 <div class="grid-2">
 <div class="sheet table-wrap">
 <table>
-<thead><tr><th>Product</th><th class="num">Stock</th><th class="num">Minimum</th><th>Supplier</th><th class="num">Lead time</th></tr></thead>
+<thead><tr><th>{{ _('Product') }}</th><th class="num">{{ _('Stock') }}</th><th class="num">{{ _('Minimum') }}</th><th>{{ _('Supplier') }}</th><th class="num">{{ _('Lead time') }}</th></tr></thead>
 <tbody>
 {% for p in products %}
 <tr class="{{ 'is-low' if p.stock < p.min_stock }}">
-  <td>{{ p.name }}<span class="sub">{{ p.category }}{% if p.stock < p.min_stock %}, below minimum{% endif %}</span></td>
-  <td class="num">{{ p.stock }}</td><td class="num">{{ p.min_stock }}</td><td class="small">{{ p.supplier }}</td><td class="num">{{ p.lead_days }} d</td>
+  <td>{{ _(p.name) }}<span class="sub">{{ _(p.category) }}{% if p.stock < p.min_stock %}, {{ _('below minimum') }}{% endif %}</span></td>
+  <td class="num">{{ p.stock }}</td><td class="num">{{ p.min_stock }}</td><td class="small">{{ p.supplier }}</td><td class="num">{{ p.lead_days }} {{ _('d') }}</td>
 </tr>
 {% endfor %}
 </tbody></table></div>
 <section class="sheet">
-<h2>Incoming purchase orders</h2>
+<h2>{{ _('Incoming purchase orders') }}</h2>
 {% for po in pos %}
   <div class="po">
-    <div class="ticket__top"><span><b>{{ po.pname }}</b> <span class="num">× {{ po.qty }}</span></span><span class="tag {{ 'tag--done' if po.status=='Received' else 'tag--accent' }}">{{ po.status }}</span></div>
-    <span class="small muted">{{ po.sname }}, expected <span class="num">{{ po.expected_at[:10] }}</span></span>
-    {% if po.status == 'Ordered' %}<form method="post" action="{{ url_for('po_receive', po_id=po.id) }}">{{ csrf() }}<button class="btn btn--small" type="submit">Receive goods</button></form>{% endif %}
+    <div class="ticket__top"><span><b>{{ _(po.pname) }}</b> <span class="num">× {{ po.qty }}</span></span><span class="tag {{ 'tag--done' if po.status=='Received' else 'tag--accent' }}">{{ _(po.status) }}</span></div>
+    <span class="small muted">{{ po.sname }}, {{ _('expected') }} <span class="num">{{ po.expected_at[:10] }}</span></span>
+    {% if po.status == 'Ordered' %}<form method="post" action="{{ url_for('po_receive', po_id=po.id) }}">{{ csrf() }}<button class="btn btn--small" type="submit">{{ _('Receive goods') }}</button></form>{% endif %}
   </div>
-{% else %}<p class="empty small">No purchase orders yet. The manager creates them in Supply chain.</p>{% endfor %}
+{% else %}<p class="empty small">{{ _('No purchase orders yet. The manager creates them in Supply chain.') }}</p>{% endfor %}
 </section>
 </div>
 {% endblock %}

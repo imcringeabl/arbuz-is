@@ -1,20 +1,20 @@
-{% extends "base.html" %}{% block title %}Log in to Arbuz IS{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ _('Log in') }}, Arbuz IS{% endblock %}{% block content %}
 <div class="auth">
-  <h1>Log in</h1>
+  <h1>{{ _('Log in') }}</h1>
   <form method="post" class="sheet">{{ csrf() }}
-    <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
-    <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
-    <button class="btn btn--primary btn--block" type="submit">Log in</button>
-    <p class="small"><a href="{{ url_for('register') }}">New customer? Create an account</a></p>
+    <div class="field"><label for="email">{{ _('Email') }}</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="password">{{ _('Password') }}</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn--primary btn--block" type="submit">{{ _('Log in') }}</button>
+    <p class="small"><a href="{{ url_for('register', next=request.args.get('next')) if request.args.get('next') else url_for('register') }}">{{ _('New customer? Create an account') }}</a></p>
   </form>
-  <div class="section-title"><h2>Demo accounts</h2></div>
+  <div class="section-title"><h2>{{ _('Demo accounts') }}</h2></div>
   <div class="table-wrap"><table>
-    <thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead>
+    <thead><tr><th>{{ _('Role') }}</th><th>{{ _('Email') }}</th><th>{{ _('Password') }}</th></tr></thead>
     <tbody>
-    <tr><td>Customer</td><td class="small">aigerim.akhmetova@mail.kz</td><td class="mono">customer123</td></tr>
-    <tr><td>Customer with 15% promo</td><td class="small">marat.zhaksylyk@mail.kz</td><td class="mono">customer123</td></tr>
-    <tr><td>Staff</td><td class="small">staff@arbuz.kz</td><td class="mono">staff123</td></tr>
-    <tr><td>Manager</td><td class="small">manager@arbuz.kz</td><td class="mono">manager123</td></tr>
+    <tr><td>{{ _('Customer') }}</td><td class="small">aigerim.akhmetova@mail.kz</td><td class="mono">customer123</td></tr>
+    <tr><td>{{ _('Customer with 15% promo') }}</td><td class="small">marat.zhaksylyk@mail.kz</td><td class="mono">customer123</td></tr>
+    <tr><td>{{ _('Staff') }}</td><td class="small">staff@arbuz.kz</td><td class="mono">staff123</td></tr>
+    <tr><td>{{ _('Manager') }}</td><td class="small">manager@arbuz.kz</td><td class="mono">manager123</td></tr>
     </tbody>
   </table></div>
 </div>

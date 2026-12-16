@@ -1,15 +1,15 @@
-{% extends "base.html" %}{% block title %}My orders, Arbuz IS{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ _('My orders') }}, Arbuz IS{% endblock %}{% block content %}
 <div class="narrow">
-<div class="head"><h1>My orders</h1></div>
+<div class="head"><h1>{{ _('My orders') }}</h1></div>
 {% if orders %}
 <div class="table-wrap"><table>
-<thead><tr><th>Order</th><th>Placed</th><th>Status</th><th class="num">Total</th></tr></thead>
+<thead><tr><th>{{ _('Order') }}</th><th>{{ _('Placed') }}</th><th>{{ _('Status') }}</th><th class="num">{{ _('Total') }}</th></tr></thead>
 <tbody>
 {% for o in orders %}
 <tr><td><a href="{{ url_for('order_track', oid=o.id) }}" class="num">#{{ o.id }}</a></td><td class="mono small">{{ o.created_at[:16] }}</td>
-<td><span class="tag {{ 'tag--done' if o.status=='Delivered' else 'tag--accent' }}">{{ o.status }}</span></td><td class="num">{{ o.total|kzt }}</td></tr>
+<td><span class="tag {{ 'tag--done' if o.status=='Delivered' else 'tag--accent' }}">{{ _(o.status) }}</span></td><td class="num">{{ o.total|kzt }}</td></tr>
 {% endfor %}
 </tbody></table></div>
-{% else %}<p class="empty">No orders yet. <a href="{{ url_for('shop') }}">Start shopping</a></p>{% endif %}
+{% else %}<p class="empty">{{ _('No orders yet.') }} <a href="{{ url_for('shop') }}">{{ _('Start shopping') }}</a></p>{% endif %}
 </div>
 {% endblock %}

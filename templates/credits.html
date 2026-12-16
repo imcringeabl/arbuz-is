@@ -1,9 +1,9 @@
-{% extends "base.html" %}{% block title %}Photo credits, Arbuz IS{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ _('Photo credits') }}, Arbuz IS{% endblock %}{% block content %}
 <div class="narrow">
-<div class="head"><div><h1>Photo credits</h1><p>Product photos come from Wikipedia and Wikimedia Commons under their own free licences, with the background removed. Open each source for the author and licence.</p></div></div>
+<div class="head"><div><h1>{{ _('Photo credits') }}</h1><p>{{ _('Product photos come from Wikipedia and Wikimedia Commons under their own free licences, with the background removed. Open each source for the author and licence.') }}</p></div></div>
 <div class="table-wrap"><table>
-<thead><tr><th>Product</th><th>Source</th></tr></thead>
-<tbody>{% for name, c in data %}<tr><td>{{ name }}</td><td><a href="{{ c.source }}">{{ 'Wikimedia Commons' if 'commons' in c.source else 'Wikipedia' }}</a></td></tr>{% endfor %}</tbody>
+<thead><tr><th>{{ _('Product') }}</th><th>{{ _('Source') }}</th></tr></thead>
+<tbody>{% for name, c in data %}<tr><td>{{ _(name) }}</td><td><a href="{{ c.source }}">{{ 'Wikimedia Commons' if 'commons' in c.source else 'Wikipedia' }}</a></td></tr>{% endfor %}</tbody>
 </table></div>
 </div>
 {% endblock %}

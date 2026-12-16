@@ -1,37 +1,37 @@
-{% extends "base.html" %}{% block title %}Order #{{ o.id }}, Arbuz IS{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ _('Order') }} #{{ o.id }}, Arbuz IS{% endblock %}{% block content %}
 <div class="head">
-  <div><h1>Order <span class="num">#{{ o.id }}</span></h1><p>Placed <span class="num">{{ o.created_at[:16] }}</span>, to {{ o.address }}</p></div>
-  <span class="tag {{ 'tag--done' if o.status=='Delivered' else 'tag--accent' }}" id="st">{{ o.status }}</span>
+  <div><h1>{{ _('Order') }} <span class="num">#{{ o.id }}</span></h1><p>{{ _('Placed') }} <span class="num">{{ o.created_at[:16] }}</span>, {{ o.address }}</p></div>
+  <span class="tag {{ 'tag--done' if o.status=='Delivered' else 'tag--accent' }}" id="st">{{ _(o.status) }}</span>
 </div>
 <div class="grid-halves">
   <div class="sheet">
-    <h2>Progress</h2>
+    <h2>{{ _('Progress') }}</h2>
     <ol class="steps">
     {% for s in STATUSES %}
       {% set e = events.get(s) %}
-      <li class="{{ 'done' if e }}"><span>{{ {'New':'Order placed','Paid':'Payment confirmed','Packing':'Packing at the warehouse','On the way':'Courier on the way','Delivered':'Delivered'}[s] }}{% if e %}<span class="sub small muted">by {{ e.by_user }}</span>{% endif %}</span>
-        <span class="when num">{% if e %}{{ e.at[11:16] }}{% else %}waiting{% endif %}</span></li>
+      <li class="{{ 'done' if e }}"><span>{{ _({'New':'Order placed','Paid':'Payment confirmed','Packing':'Packing at the warehouse','On the way':'Courier on the way','Delivered':'Delivered'}[s]) }}{% if e %}<span class="sub small muted">{{ e.by_user }}</span>{% endif %}</span>
+        <span class="when num">{% if e %}{{ e.at[11:16] }}{% else %}{{ _('waiting') }}{% endif %}</span></li>
     {% endfor %}
     </ol>
     {% if me.role != 'customer' and o.status != 'Delivered' %}
-    <form method="post" action="{{ url_for('order_next', oid=o.id) }}" class="mt">{{ csrf() }}<button class="btn btn--primary" type="submit">Move to next status</button></form>
+    <form method="post" action="{{ url_for('order_next', oid=o.id) }}" class="mt">{{ csrf() }}<button class="btn btn--primary" type="submit">{{ _('Move to next status') }}</button></form>
     {% endif %}
-    {% if me.role == 'customer' and o.status != 'Delivered' %}<p class="small muted mt">This page updates by itself.</p>{% endif %}
+    {% if me.role == 'customer' and o.status != 'Delivered' %}<p class="small muted mt">{{ _('This page updates by itself.') }}</p>{% endif %}
   </div>
   <div class="sheet">
-    <h2>Items</h2>
+    <h2>{{ _('Items') }}</h2>
     {% if me.role != 'customer' %}<p class="small muted">{{ o.cname }}, <span class="num">{{ o.phone }}</span></p>{% endif %}
     <div class="table-wrap mt"><table>
-      <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Sum</th></tr></thead>
-      <tbody>{% for i in items %}<tr><td>{{ i.name }}</td><td class="num">{{ i.qty }}</td><td class="num">{{ (i.qty*i.price)|kzt }}</td></tr>{% endfor %}</tbody>
+      <thead><tr><th>{{ _('Product') }}</th><th class="num">{{ _('Qty') }}</th><th class="num">{{ _('Sum') }}</th></tr></thead>
+      <tbody>{% for i in items %}<tr><td>{{ _(i.name) }}</td><td class="num">{{ i.qty }}</td><td class="num">{{ (i.qty*i.price)|kzt }}</td></tr>{% endfor %}</tbody>
     </table></div>
     <div class="totals">
-      <div><span>Subtotal</span><span class="num">{{ o.subtotal|kzt }}</span></div>
-      {% if o.discount %}<div class="good"><span>Promo {{ o.promo }}</span><span class="num">−{{ o.discount|kzt }}</span></div>{% endif %}
-      <div><span>Delivery</span><span class="num">{{ o.delivery_fee|kzt }}</span></div>
-      <div class="grand"><span>Total</span><span class="num">{{ o.total|kzt }}</span></div>
+      <div><span>{{ _('Subtotal') }}</span><span class="num">{{ o.subtotal|kzt }}</span></div>
+      {% if o.discount %}<div class="good"><span>{{ _('Promo') }} {{ o.promo }}</span><span class="num">−{{ o.discount|kzt }}</span></div>{% endif %}
+      <div><span>{{ _('Delivery') }}</span><span class="num">{{ o.delivery_fee|kzt }}</span></div>
+      <div class="grand"><span>{{ _('Total') }}</span><span class="num">{{ o.total|kzt }}</span></div>
     </div>
-    <p class="small muted mt">Payment: {{ o.payment_status }}</p>
+    <p class="small muted mt">{{ _('Payment') }}: {{ _(o.payment_status) }}</p>
   </div>
 </div>
 {% endblock %}

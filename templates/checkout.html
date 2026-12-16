@@ -1,21 +1,21 @@
-{% extends "base.html" %}{% block title %}Checkout, Arbuz IS{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ _('Checkout') }}, Arbuz IS{% endblock %}{% block content %}
 <div class="narrow">
-<div class="head"><h1>Checkout</h1><p>Test mode: no real money is charged.</p></div>
+<div class="head"><h1>{{ _('Checkout') }}</h1><p>{{ _('Test mode: no real money is charged.') }}</p></div>
 <div class="well totals flush">
-  <div><span>Items</span><span class="num">{{ c.subtotal|kzt }}</span></div>
-  {% if c.discount %}<div class="good"><span>Promo {{ c.promo.code }}</span><span class="num">−{{ c.discount|kzt }}</span></div>{% endif %}
-  <div><span>Delivery</span><span class="num">{{ c.fee|kzt }}</span></div>
-  <div class="grand"><span>To pay</span><span class="num">{{ c.total|kzt }}</span></div>
+  <div><span>{{ _('Items') }}</span><span class="num">{{ c.subtotal|kzt }}</span></div>
+  {% if c.discount %}<div class="good"><span>{{ _('Promo') }} {{ c.promo.code }}</span><span class="num">−{{ c.discount|kzt }}</span></div>{% endif %}
+  <div><span>{{ _('Delivery') }}</span><span class="num">{{ c.fee|kzt }}</span></div>
+  <div class="grand"><span>{{ _('To pay') }}</span><span class="num">{{ c.total|kzt }}</span></div>
 </div>
 <form class="sheet stack mt" method="post">{{ csrf() }}
-  <div class="field"><label for="address">Delivery address</label><input class="input" id="address" name="address" autocomplete="street-address" value="Satpaev st 22, apt 15" required></div>
-  <div class="field"><label for="card">Card number</label><input class="input num" id="card" name="card" value="4242 4242 4242 4242" inputmode="numeric" autocomplete="cc-number" required></div>
+  <div class="field"><label for="address">{{ _('Delivery address') }}</label><input class="input" id="address" name="address" autocomplete="street-address" value="Satpaev st 22, apt 15" required></div>
+  <div class="field"><label for="card">{{ _('Card number') }}</label><input class="input num" id="card" name="card" value="4242 4242 4242 4242" inputmode="numeric" autocomplete="cc-number" required></div>
   <div class="form-grid">
-    <div class="field"><label for="exp">Expiry</label><input class="input num" id="exp" value="12/28" autocomplete="cc-exp"></div>
-    <div class="field"><label for="cvc">CVC</label><input class="input num" id="cvc" value="123" inputmode="numeric" autocomplete="cc-csc"></div>
+    <div class="field"><label for="exp">{{ _('Expiry') }}</label><input class="input num" id="exp" value="12/28" autocomplete="cc-exp"></div>
+    <div class="field"><label for="cvc">{{ _('CVC') }}</label><input class="input num" id="cvc" value="123" inputmode="numeric" autocomplete="cc-csc"></div>
   </div>
-  <p class="small muted">Test cards: 4242 4242 4242 4242 pays, 4000 0000 0000 0002 is declined.</p>
-  <button class="btn btn--primary btn--block" type="submit">Pay {{ c.total|kzt }}</button>
+  <p class="small muted">{{ _('Test cards: 4242 4242 4242 4242 pays, 4000 0000 0000 0002 is declined.') }}</p>
+  <button class="btn btn--primary btn--block" type="submit">{{ _('Pay') }} {{ c.total|kzt }}</button>
 </form>
 </div>
 {% endblock %}

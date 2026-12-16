@@ -1,28 +1,28 @@
-{% extends "base.html" %}{% block title %}Supply chain, Arbuz IS{% endblock %}{% block content %}
-<div class="head"><h1>Supply chain</h1><p>Suggested order = AI forecast for 7 days + minimum stock − current stock − already ordered.</p></div>
+{% extends "base.html" %}{% block title %}{{ _('Supply chain') }}, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>{{ _('Supply chain') }}</h1><p>{{ _('Suggested order = AI forecast for 7 days + minimum stock − current stock − already ordered.') }}</p></div>
 <div class="sheet table-wrap">
 <table>
-<thead><tr><th>Product</th><th class="num">Stock</th><th class="num">Minimum</th><th class="num">Forecast, 7 d</th><th class="num">Days left</th><th class="num">Incoming</th><th>Supplier</th><th>Suggested order</th></tr></thead>
+<thead><tr><th>{{ _('Product') }}</th><th class="num">{{ _('Stock') }}</th><th class="num">{{ _('Minimum') }}</th><th class="num">{{ _('Forecast, 7 d') }}</th><th class="num">{{ _('Days left') }}</th><th class="num">{{ _('Incoming') }}</th><th>{{ _('Supplier') }}</th><th>{{ _('Suggested order') }}</th></tr></thead>
 <tbody>
 {% for r in fc if r.reorder_qty > 0 or r.stock < r.min_stock %}
 <tr class="{{ 'is-low' if r.stock < r.min_stock }}">
-  <td>{{ r.name }}<span class="sub">{% if r.stock < r.min_stock %}Below minimum{% else %}Runs short within the forecast{% endif %}</span></td>
+  <td>{{ _(r.name) }}<span class="sub">{% if r.stock < r.min_stock %}{{ _('Below minimum') }}{% else %}{{ _('Runs short within the forecast') }}{% endif %}</span></td>
   <td class="num">{{ r.stock }}</td><td class="num">{{ r.min_stock }}</td><td class="num">{{ r.forecast_7d }}</td><td class="num">{{ r.days_left }}</td><td class="num">{{ r.incoming or '0' }}</td>
-  <td class="small">{{ r.supplier }}<span class="sub">{{ r.lead_days }} day{{ 's' if r.lead_days>1 }} to deliver</span></td>
+  <td class="small">{{ r.supplier }}<span class="sub">{{ _('{n} d to deliver').format(n=r.lead_days) }}</span></td>
   <td>{% if r.reorder_qty > 0 %}
     <form class="row" method="post" action="{{ url_for('create_po') }}">{{ csrf() }}
       <input type="hidden" name="product_id" value="{{ r.id }}">
-      <label class="visually-hidden" for="qty-{{ r.id }}">Quantity of {{ r.name }}</label>
+      <label class="visually-hidden" for="qty-{{ r.id }}">{{ _('Quantity') }}: {{ _(r.name) }}</label>
       <input class="input input--num" id="qty-{{ r.id }}" name="qty" type="number" min="1" inputmode="numeric" value="{{ r.reorder_qty }}">
-      <button class="btn btn--small" type="submit">Order</button></form>
-    {% else %}<span class="small muted">Covered by incoming</span>{% endif %}</td>
+      <button class="btn btn--small" type="submit">{{ _('Order|verb') }}</button></form>
+    {% else %}<span class="small muted">{{ _('Covered by incoming') }}</span>{% endif %}</td>
 </tr>
-{% else %}<tr><td colspan="8" class="empty">Every product is covered for the next 7 days.</td></tr>{% endfor %}
+{% else %}<tr><td colspan="8" class="empty">{{ _('Every product is covered for the next 7 days.') }}</td></tr>{% endfor %}
 </tbody></table></div>
-<div class="section-title"><h2>Suppliers</h2><span class="small muted">sorted by delivery time</span></div>
+<div class="section-title"><h2>{{ _('Suppliers') }}</h2><span class="small muted">{{ _('sorted by delivery time') }}</span></div>
 <div class="table-wrap"><table>
-<thead><tr><th>Supplier</th><th>Category</th><th>City</th><th class="num">Delivery time</th><th class="num">Products</th><th class="num">Rating</th><th>Phone</th></tr></thead>
+<thead><tr><th>{{ _('Supplier') }}</th><th>{{ _('Category') }}</th><th>{{ _('City') }}</th><th class="num">{{ _('Delivery time') }}</th><th class="num">{{ _('Products') }}</th><th class="num">{{ _('Rating') }}</th><th>{{ _('Phone') }}</th></tr></thead>
 <tbody>
-{% for s in suppliers %}<tr><td>{{ s.name }}</td><td>{{ s.category }}</td><td>{{ s.city }}</td><td class="num">{{ s.lead_days }} d</td><td class="num">{{ s.n_products }}</td><td class="num">{{ s.rating }}</td><td class="num small">{{ s.phone }}</td></tr>{% endfor %}
+{% for s in suppliers %}<tr><td>{{ s.name }}</td><td>{{ _(s.category) }}</td><td>{{ _(s.city) }}</td><td class="num">{{ s.lead_days }} {{ _('d') }}</td><td class="num">{{ s.n_products }}</td><td class="num">{{ s.rating }}</td><td class="num small">{{ s.phone }}</td></tr>{% endfor %}
 </tbody></table></div>
 {% endblock %}

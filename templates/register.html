@@ -1,13 +1,13 @@
-{% extends "base.html" %}{% block title %}Create an account, Arbuz IS{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ _('Create an account') }}, Arbuz IS{% endblock %}{% block content %}
 <div class="auth">
-  <h1>Create account</h1>
+  <h1>{{ _('Create account') }}</h1>
   <form method="post" class="sheet">{{ csrf() }}
-    <div class="field"><label for="name">Full name</label><input class="input" id="name" name="name" autocomplete="name" required></div>
-    <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
-    <div class="field"><label for="phone">Phone</label><input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ..." required></div>
-    <div class="field"><label for="district">District</label><select class="input" id="district" name="district">{% for d in ['Bostandyk','Almaly','Medeu','Auezov','Alatau','Nauryzbay','Turksib','Zhetysu'] %}<option>{{ d }}</option>{% endfor %}</select></div>
-    <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" minlength="6" autocomplete="new-password" required></div>
-    <button class="btn btn--primary btn--block" type="submit">Register</button>
+    <div class="field"><label for="name">{{ _('Full name') }}</label><input class="input" id="name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="email">{{ _('Email') }}</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="phone">{{ _('Phone') }}</label><input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ..." required></div>
+    <div class="field"><label for="district">{{ _('District') }}</label><select class="input" id="district" name="district">{% for d in ['Bostandyk','Almaly','Medeu','Auezov','Alatau','Nauryzbay','Turksib','Zhetysu'] %}<option value="{{ d }}">{{ _(d) }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="password">{{ _('Password') }}</label><input class="input" id="password" name="password" type="password" minlength="6" autocomplete="new-password" required></div>
+    <button class="btn btn--primary btn--block" type="submit">{{ _('Register') }}</button>
   </form>
 </div>
 {% endblock %}

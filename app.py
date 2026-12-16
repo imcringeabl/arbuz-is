@@ -11,6 +11,7 @@ from markupsafe import Markup
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import ai
+from i18n import LANGS, translate, unit_tr
 from db import STATUSES, connect, fmt, init_db
 
 app = Flask(__name__)
@@ -65,6 +66,33 @@ def role_required(*roles):
     return deco
 
 
+def lang():
+    return session.get("lang", "en")
+
+
+def _(text):
+    return translate(text, lang())
+
+
+def shopper_only(fn):
+    """Shop and cart are open to guests and customers; staff and managers use their own pages."""
+    @wraps(fn)
+    def wrapper(*a, **kw):
+        u = current_user()
+        if u and u["role"] != "customer":
+            abort(403)
+        return fn(*a, **kw)
+    return wrapper
+
+
+@app.route("/lang/<code>")
+def set_lang(code):
+    if code in LANGS:
+        session["lang"] = code
+    back = request.referrer or url_for("index")
+    return redirect(back)
+
+
 @app.before_request
 def csrf_protect():
     if "csrf" not in session:
@@ -83,6 +111,7 @@ def inject():
     cart_count = sum(session.get("cart", {}).values())
     return {
         "me": u, "low_count": low, "cart_count": cart_count, "STATUSES": STATUSES,
+        "_": _, "lang": lang(), "LANGS": LANGS,
         "csrf": lambda: Markup(f'<input type="hidden" name="csrf" value="{session.get("csrf", "")}">'),
     }
 
@@ -108,6 +137,11 @@ def credits():
     path = os.path.join(IMG_DIR, "credits.json")
     data = json.load(open(path)) if os.path.exists(path) else {}
     return render_template("credits.html", data=sorted(data.items()))
+
+
+@app.template_filter("unit")
+def unit_filter(v):
+    return unit_tr(v, lang())
 
 
 @app.template_filter("kzt")
@@ -146,6 +180,8 @@ def customer_stats(conn, customer_id=None):
 
 
 def segment_of(customer_id):
+    if not customer_id:
+        return None
     return customer_stats(db(), customer_id)[0]["segment"]
 
 
@@ -183,7 +219,7 @@ def add_event(order_id, status, by):
 def index():
     u = current_user()
     if not u:
-        return redirect(url_for("login"))
+        return redirect(url_for("shop"))
     return redirect(url_for({"customer": "shop", "staff": "staff_orders", "manager": "dashboard"}[u["role"]]))
 
 
@@ -192,12 +228,15 @@ def login():
     if request.method == "POST":
         u = db().execute("SELECT * FROM users WHERE email=?", (request.form["email"].strip().lower(),)).fetchone()
         if u and check_password_hash(u["password_hash"], request.form["password"]):
-            csrf = session.get("csrf")
+            keep = {k: session[k] for k in ("csrf", "cart", "lang") if k in session}
             session.clear()
-            session["uid"], session["csrf"] = u["id"], csrf
+            session.update(keep)
+            session["uid"] = u["id"]
             nxt = request.args.get("next", "")
             return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else url_for("index"))
-        flash("Wrong email or password", "danger")
+        flash(_("Wrong email or password"), "danger")
+    if request.args.get("next", "").startswith("/checkout"):
+        flash(_("Log in or create an account to finish your order. Your cart is saved."), "info")
     return render_template("login.html")
 
 
@@ -207,27 +246,30 @@ def register():
         f = request.form
         email = f["email"].strip().lower()
         if db().execute("SELECT 1 FROM users WHERE email=?", (email,)).fetchone():
-            flash("This email is already registered", "danger")
+            flash(_("This email is already registered"), "danger")
             return render_template("register.html")
         cur = db().execute("INSERT INTO customers (name,phone,email,district,created_at) VALUES (?,?,?,?,?)",
                            (f["name"].strip(), f["phone"].strip(), email, f["district"], fmt(now())))
         db().execute("INSERT INTO users (email,password_hash,role,name,customer_id) VALUES (?,?,?,?,?)",
                      (email, generate_password_hash(f["password"]), "customer", f["name"].strip(), cur.lastrowid))
         db().commit()
-        flash("Account created, please log in", "success")
-        return redirect(url_for("login"))
+        flash(_("Account created, please log in"), "success")
+        return redirect(url_for("login", next=request.args.get("next", "")) if request.args.get("next") else url_for("login"))
     return render_template("register.html")
 
 
 @app.route("/logout")
 def logout():
+    keep_lang = session.get("lang")
     session.clear()
-    return redirect(url_for("login"))
+    if keep_lang:
+        session["lang"] = keep_lang
+    return redirect(url_for("shop"))
 
 
 # ---------------------------------------------------------------- customer: e-commerce
 @app.route("/shop")
-@role_required("customer")
+@shopper_only
 def shop():
     cat = request.args.get("cat", "")
     q = request.args.get("q", "").strip()
@@ -238,13 +280,14 @@ def shop():
         sql += " AND name LIKE ?"; args.append(f"%{q}%")
     products = db().execute(sql + " ORDER BY category, name", args).fetchall()
     cats = [r[0] for r in db().execute("SELECT DISTINCT category FROM products ORDER BY category")]
-    seg = segment_of(current_user()["customer_id"])
+    u = current_user()
+    seg = segment_of(u["customer_id"]) if u else None
     return render_template("shop.html", products=products, cats=cats, cat=cat, q=q,
                            promo=active_promo(seg), segment=seg)
 
 
 @app.post("/cart/add/<int:pid>")
-@role_required("customer")
+@shopper_only
 def cart_add(pid):
     cart = session.get("cart", {})
     p = db().execute("SELECT stock FROM products WHERE id=?", (pid,)).fetchone()
@@ -252,7 +295,7 @@ def cart_add(pid):
         abort(404)
     qty = cart.get(str(pid), 0) + int(request.form.get("qty", 1))
     if qty > p["stock"]:
-        flash(f"Only {p['stock']} left in stock", "warning")
+        flash(_("Only {n} left in stock").format(n=p["stock"]), "warning")
         qty = p["stock"]
     if qty <= 0:
         cart.pop(str(pid), None)
@@ -264,9 +307,10 @@ def cart_add(pid):
 
 
 @app.route("/cart")
-@role_required("customer")
+@shopper_only
 def cart():
-    c = price_cart(session.get("cart", {}), current_user()["customer_id"])
+    u = current_user()
+    c = price_cart(session.get("cart", {}), u["customer_id"] if u else None)
     return render_template("cart.html", c=c)
 
 
@@ -281,10 +325,10 @@ def checkout():
     if request.method == "POST":
         card = request.form.get("card", "").replace(" ", "")
         if any(not l["ok"] for l in c["lines"]):
-            flash("Some items are no longer in stock, please update your cart", "danger")
+            flash(_("Some items are no longer in stock, please update your cart"), "danger")
             return redirect(url_for("cart"))
         if card == TEST_CARD_DECLINED or card != TEST_CARD_OK:
-            flash("Payment declined (test mode). Use card 4242 4242 4242 4242", "danger")
+            flash(_("Payment declined (test mode). Use card 4242 4242 4242 4242"), "danger")
             return render_template("checkout.html", c=c)
         conn = db()
         cur = conn.execute(
@@ -302,7 +346,7 @@ def checkout():
         add_event(oid, "Paid", "payment gateway (test)")
         conn.commit()
         session["cart"] = {}
-        flash("Payment successful! Your order is confirmed.", "success")
+        flash(_("Payment successful! Your order is confirmed."), "success")
         return redirect(url_for("order_track", oid=oid))
     return render_template("checkout.html", c=c)
 
@@ -369,7 +413,7 @@ def order_next(oid):
         db().execute("UPDATE orders SET status=? WHERE id=?", (nxt, oid))
         add_event(oid, nxt, current_user()["name"])
         db().commit()
-        flash(f"Order #{oid} → {nxt}", "success")
+        flash(_("Order #{id} moved to {status}").format(id=oid, status=_(nxt)), "success")
     return redirect(request.referrer or url_for("staff_orders"))
 
 
@@ -392,7 +436,7 @@ def po_receive(po_id):
         db().execute("UPDATE products SET stock = stock + ? WHERE id=?", (po["qty"], po["product_id"]))
         db().execute("UPDATE purchase_orders SET status='Received' WHERE id=?", (po_id,))
         db().commit()
-        flash(f"Received {po['qty']} units, stock updated", "success")
+        flash(_("Received {n} units, stock updated").format(n=po["qty"]), "success")
     return redirect(request.referrer or url_for("stock"))
 
 
@@ -435,7 +479,7 @@ def kpis():
 @role_required("manager")
 def kpis_api():
     k = kpis()
-    k["low"] = [dict(r) for r in k["low"]]
+    k["low"] = [dict(r, name=_(r["name"])) for r in k["low"]]
     return jsonify(k)
 
 
@@ -448,13 +492,13 @@ def products():
         if f.get("id"):
             conn.execute("UPDATE products SET price=?, min_stock=? WHERE id=?",
                          (int(f["price"]), int(f["min_stock"]), int(f["id"])))
-            flash("Product updated", "success")
+            flash(_("Product updated"), "success")
         else:
             conn.execute("INSERT INTO products (name,category,unit,price,cost,stock,min_stock,supplier_id,emoji) "
                          "VALUES (?,?,?,?,?,?,?,?,?)",
                          (f["name"], f["category"], f["unit"], int(f["price"]), int(int(f["price"]) * 0.7),
                           int(f["stock"]), int(f["min_stock"]), int(f["supplier_id"]), f.get("emoji") or "🛒"))
-            flash("Product added", "success")
+            flash(_("Product added"), "success")
         conn.commit()
         return redirect(url_for("products"))
     rows = conn.execute("""SELECT p.*, s.name supplier,
@@ -487,7 +531,7 @@ def create_po():
     db().execute("INSERT INTO purchase_orders (supplier_id,product_id,qty,status,created_at,expected_at) VALUES (?,?,?,?,?,?)",
                  (p["supplier_id"], pid, qty, "Ordered", fmt(now()), fmt(now() + timedelta(days=p["lead_days"]))))
     db().commit()
-    flash(f"Purchase order created: {qty} × {p['name']}, arrives in {p['lead_days']} day(s)", "success")
+    flash(_("Purchase order created: {qty} × {name}, arrives in {days} d").format(qty=qty, name=_(p["name"]), days=p["lead_days"]), "success")
     return redirect(request.referrer or url_for("supply"))
 
 
@@ -554,18 +598,18 @@ def all_orders():
 def reset_demo():
     init_db(force=True)
     session.clear()
-    flash("Demo data was reset", "info")
+    flash(_("Demo data was reset"), "info")
     return redirect(url_for("login"))
 
 
 @app.errorhandler(403)
 def forbidden(_e):
-    return render_template("error.html", msg="You don't have access to this page."), 403
+    return render_template("error.html", msg=_("You don't have access to this page.")), 403
 
 
 @app.errorhandler(404)
 def not_found(_e):
-    return render_template("error.html", msg="Page not found."), 404
+    return render_template("error.html", msg=_("Page not found.")), 404
 
 
 init_db()

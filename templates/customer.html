@@ -1,26 +1,26 @@
 {% extends "base.html" %}{% block title %}{{ c.name }}, Arbuz IS{% endblock %}{% block content %}
-<p class="small"><a href="{{ url_for('crm') }}">Back to customers</a></p>
-<div class="head"><div><h1>{{ c.name }}</h1><p>{{ c.district }} district, customer since <span class="num">{{ c.created_at[:10] }}</span></p></div><span class="tag {{ 'tag--accent' if c.segment=='Sleeping' }}">{{ c.segment }}</span></div>
+<p class="small"><a href="{{ url_for('crm') }}">{{ _('Back to customers') }}</a></p>
+<div class="head"><div><h1>{{ c.name }}</h1><p>{{ _(c.district) }}, {{ _('customer since') }} <span class="num">{{ c.created_at[:10] }}</span></p></div><span class="tag {{ 'tag--accent' if c.segment=='Sleeping' }}">{{ _(c.segment) }}</span></div>
 <div class="grid-2">
 <section>
   <div class="table-wrap"><table>
-  <thead><tr><th>Order</th><th>Placed</th><th>Status</th><th>Promo</th><th class="num">Total</th></tr></thead>
+  <thead><tr><th>{{ _('Order') }}</th><th>{{ _('Placed') }}</th><th>{{ _('Status') }}</th><th>{{ _('Promo') }}</th><th class="num">{{ _('Total') }}</th></tr></thead>
   <tbody>
-  {% for o in orders %}<tr><td><a class="num" href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td class="mono small">{{ o.created_at[:16] }}</td><td>{{ o.status }}</td><td class="num small">{{ o.promo or '' }}</td><td class="num">{{ o.total|kzt }}</td></tr>
-  {% else %}<tr><td colspan="5" class="empty">No orders yet.</td></tr>{% endfor %}
+  {% for o in orders %}<tr><td><a class="num" href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td class="mono small">{{ o.created_at[:16] }}</td><td>{{ _(o.status) }}</td><td class="num small">{{ o.promo or '' }}</td><td class="num">{{ o.total|kzt }}</td></tr>
+  {% else %}<tr><td colspan="5" class="empty">{{ _('No orders yet.') }}</td></tr>{% endfor %}
   </tbody></table></div>
 </section>
 <aside class="sheet">
   <dl class="facts">
-    <dt>Phone</dt><dd class="num small">{{ c.phone }}</dd>
-    <dt>Email</dt><dd class="small">{{ c.email }}</dd>
-    <dt>Orders</dt><dd class="num">{{ c.n_orders }}</dd>
-    <dt>Total spent</dt><dd class="num">{{ c.spent|kzt }}</dd>
-    <dt>Average order</dt><dd class="num">{{ (c.spent // c.n_orders if c.n_orders else 0)|kzt }}</dd>
+    <dt>{{ _('Phone') }}</dt><dd class="num small">{{ c.phone }}</dd>
+    <dt>{{ _('Email') }}</dt><dd class="small">{{ c.email }}</dd>
+    <dt>{{ _('Orders') }}</dt><dd class="num">{{ c.n_orders }}</dd>
+    <dt>{{ _('Total spent') }}</dt><dd class="num">{{ c.spent|kzt }}</dd>
+    <dt>{{ _('Average order') }}</dt><dd class="num">{{ (c.spent // c.n_orders if c.n_orders else 0)|kzt }}</dd>
   </dl>
-  <h2 class="mt">Buys most</h2>
+  <h2 class="mt">{{ _('Buys most') }}</h2>
   <div class="table-wrap"><table><tbody>
-  {% for f in fav %}<tr><td>{{ f.name }}</td><td class="num">{{ f.q }}</td></tr>{% endfor %}
+  {% for f in fav %}<tr><td>{{ _(f.name) }}</td><td class="num">{{ f.q }}</td></tr>{% endfor %}
   </tbody></table></div>
 </aside>
 </div>

@@ -1,13 +1,13 @@
-{% extends "base.html" %}{% block title %}All orders, Arbuz IS{% endblock %}{% block content %}
-<div class="head"><h1>All orders</h1><p>Latest 200, newest first.</p></div>
-<nav class="filters" aria-label="Filter by status">
-  <a href="{{ url_for('all_orders') }}" {% if not status %}aria-current="true"{% endif %}>All</a>
-  {% for s in STATUSES %}<a href="{{ url_for('all_orders', status=s) }}" {% if s==status %}aria-current="true"{% endif %}>{{ s }}</a>{% endfor %}
+{% extends "base.html" %}{% block title %}{{ _('All orders') }}, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>{{ _('All orders') }}</h1><p>{{ _('Latest 200, newest first.') }}</p></div>
+<nav class="filters" aria-label="{{ _('Filter by status') }}">
+  <a href="{{ url_for('all_orders') }}" {% if not status %}aria-current="true"{% endif %}>{{ _('All') }}</a>
+  {% for s in STATUSES %}<a href="{{ url_for('all_orders', status=s) }}" {% if s==status %}aria-current="true"{% endif %}>{{ _(s) }}</a>{% endfor %}
 </nav>
 <div class="table-wrap"><table>
-<thead><tr><th>Order</th><th>Placed</th><th>Customer</th><th>Status</th><th>Payment</th><th class="num">Total</th></tr></thead>
+<thead><tr><th>{{ _('Order') }}</th><th>{{ _('Placed') }}</th><th>{{ _('Customer') }}</th><th>{{ _('Status') }}</th><th>{{ _('Payment') }}</th><th class="num">{{ _('Total') }}</th></tr></thead>
 <tbody>
-{% for o in rows %}<tr><td><a class="num" href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td class="mono small">{{ o.created_at[:16] }}</td><td>{{ o.cname }}</td><td>{{ o.status }}</td><td class="small">{{ o.payment_status }}</td><td class="num">{{ o.total|kzt }}</td></tr>
-{% else %}<tr><td colspan="6" class="empty">No orders with this status.</td></tr>{% endfor %}
+{% for o in rows %}<tr><td><a class="num" href="{{ url_for('order_track', oid=o.id) }}">#{{ o.id }}</a></td><td class="mono small">{{ o.created_at[:16] }}</td><td>{{ o.cname }}</td><td>{{ _(o.status) }}</td><td class="small">{{ _(o.payment_status) }}</td><td class="num">{{ o.total|kzt }}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">{{ _('No orders with this status.') }}</td></tr>{% endfor %}
 </tbody></table></div>
 {% endblock %}

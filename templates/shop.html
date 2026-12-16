@@ -1,19 +1,19 @@
-{% extends "base.html" %}{% block title %}Shop, Arbuz IS{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ _('Shop') }}, Arbuz IS{% endblock %}{% block content %}
 {% if promo %}
-<div class="promo"><span><b>{{ promo.title }}</b> Applied automatically at checkout.</span>{% if promo.code %}<span class="num">{{ promo.code }}</span>{% endif %}</div>
+<div class="promo"><span><b>{{ _(promo.title) }}</b> {{ _('Applied automatically at checkout.') }}</span>{% if promo.code %}<span class="num">{{ promo.code }}</span>{% endif %}</div>
 {% endif %}
 <div class="head">
-  <div><h1>Fresh groceries, delivered today</h1><p>Fruit, vegetables, dairy and more from local farms and suppliers.</p></div>
+  <div><h1>{{ _('Fresh groceries, delivered today') }}</h1><p>{{ _('Fruit, vegetables, dairy and more from local farms and suppliers.') }}</p></div>
   <form class="row search" method="get" role="search">
-    <label class="visually-hidden" for="q">Search products</label>
-    <input class="input" id="q" name="q" type="search" value="{{ q }}" placeholder="Search products">
+    <label class="visually-hidden" for="q">{{ _('Search products') }}</label>
+    <input class="input" id="q" name="q" type="search" value="{{ q }}" placeholder="{{ _('Search products') }}">
     {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
-    <button class="btn" type="submit">Search</button>
+    <button class="btn" type="submit">{{ _('Search') }}</button>
   </form>
 </div>
-<nav class="filters" aria-label="Categories">
-  <a href="{{ url_for('shop') }}" {% if not cat %}aria-current="true"{% endif %}>All</a>
-  {% for c in cats %}<a href="{{ url_for('shop', cat=c) }}" {% if c==cat %}aria-current="true"{% endif %}>{{ c }}</a>{% endfor %}
+<nav class="filters" aria-label="{{ _('Categories') }}">
+  <a href="{{ url_for('shop') }}" {% if not cat %}aria-current="true"{% endif %}>{{ _('All') }}</a>
+  {% for c in cats %}<a href="{{ url_for('shop', cat=c) }}" {% if c==cat %}aria-current="true"{% endif %}>{{ _(c) }}</a>{% endfor %}
 </nav>
 {% if products %}
 <div class="catalog">
@@ -24,26 +24,26 @@
   <article class="card{{ ' is-out' if p.stock <= 0 }}" id="p{{ p.id }}">
     <div class="card__img">
       {% if img %}<img src="{{ img }}" alt="" width="600" height="600" loading="lazy">{% else %}<span class="card__ph" aria-hidden="true">{{ p.name[0] }}</span>{% endif %}
-      {% if p.stock <= 0 %}<span class="card__badge card__badge--out">Out of stock</span>
-      {% elif p.stock < p.min_stock %}<span class="card__badge">Only {{ p.stock }} left</span>{% endif %}
+      {% if p.stock <= 0 %}<span class="card__badge card__badge--out">{{ _('Out of stock') }}</span>
+      {% elif p.stock < p.min_stock %}<span class="card__badge">{{ _('Only {n} left').format(n=p.stock) }}</span>{% endif %}
     </div>
     <div class="card__body">
       <span class="card__price">{{ p.price|kzt }}</span>
-      <h2 class="card__name">{{ p.name }}</h2>
-      <span class="card__unit">{{ p.unit }}</span>
+      <h2 class="card__name">{{ _(p.name) }}</h2>
+      <span class="card__unit">{{ p.unit|unit }}</span>
     </div>
     <div class="card__action">
       {% if p.stock <= 0 %}
-        <span class="card__soldout">Back soon</span>
+        <span class="card__soldout">{{ _('Back soon') }}</span>
       {% elif incart %}
-        <div class="stepper" role="group" aria-label="{{ p.name }} in cart">
-          <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">{{ csrf() }}<input type="hidden" name="qty" value="-1"><button type="submit" aria-label="One less {{ p.name }}">−</button></form>
+        <div class="stepper" role="group" aria-label="{{ _(p.name) }}">
+          <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">{{ csrf() }}<input type="hidden" name="qty" value="-1"><button type="submit" aria-label="−1 {{ _(p.name) }}">−</button></form>
           <span class="stepper__n" aria-live="polite">{{ incart }}</span>
-          <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">{{ csrf() }}<input type="hidden" name="qty" value="1"><button type="submit" aria-label="One more {{ p.name }}" {{ 'disabled' if incart >= p.stock }}>+</button></form>
+          <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">{{ csrf() }}<input type="hidden" name="qty" value="1"><button type="submit" aria-label="+1 {{ _(p.name) }}" {{ 'disabled' if incart >= p.stock }}>+</button></form>
         </div>
       {% else %}
         <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">{{ csrf() }}
-          <button class="card__add" type="submit" aria-label="Add {{ p.name }} to cart"><span aria-hidden="true">+</span> Add</button>
+          <button class="card__add" type="submit" aria-label="{{ _('Add') }} {{ _(p.name) }}"><span aria-hidden="true">+</span> {{ _('Add') }}</button>
         </form>
       {% endif %}
     </div>
@@ -51,6 +51,6 @@
 {% endfor %}
 </div>
 {% else %}
-<p class="empty">Nothing matches “{{ q }}”. <a href="{{ url_for('shop') }}">Show all products</a></p>
+<p class="empty">{{ _('Nothing matches') }} “{{ q }}”. <a href="{{ url_for('shop') }}">{{ _('Show all products') }}</a></p>
 {% endif %}
 {% endblock %}

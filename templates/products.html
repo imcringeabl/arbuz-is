@@ -1,28 +1,28 @@
-{% extends "base.html" %}{% block title %}Products, Arbuz IS{% endblock %}{% block content %}
-<div class="head"><h1>Products</h1>
-<form method="post" action="{{ url_for('reset_demo') }}" onsubmit="return confirm('Reset all demo data?')">{{ csrf() }}<button class="btn btn--small" type="submit">Reset demo data</button></form></div>
+{% extends "base.html" %}{% block title %}{{ _('Products') }}, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>{{ _('Products') }}</h1>
+<form method="post" action="{{ url_for('reset_demo') }}" onsubmit="return confirm({{ _('Reset all demo data?')|tojson|forceescape }})">{{ csrf() }}<button class="btn btn--small" type="submit">{{ _('Reset demo data') }}</button></form></div>
 <details class="add well">
-<summary>Add a product</summary>
+<summary>{{ _('Add a product') }}</summary>
 <form method="post" class="form-grid mt">{{ csrf() }}
-  <div class="field"><label for="np-name">Name</label><input class="input" id="np-name" name="name" required></div>
-  <div class="field"><label for="np-cat">Category</label><select class="input" id="np-cat" name="category">{% for c in cats %}<option>{{ c }}</option>{% endfor %}</select></div>
-  <div class="field"><label for="np-unit">Unit</label><input class="input" id="np-unit" name="unit" placeholder="1 kg" required></div>
-  <div class="field"><label for="np-price">Price, ₸</label><input class="input num" id="np-price" name="price" type="number" inputmode="numeric" required></div>
-  <div class="field"><label for="np-stock">Stock</label><input class="input num" id="np-stock" name="stock" type="number" inputmode="numeric" required></div>
-  <div class="field"><label for="np-min">Minimum</label><input class="input num" id="np-min" name="min_stock" type="number" inputmode="numeric" required></div>
-  <div class="field"><label for="np-sup">Supplier</label><select class="input" id="np-sup" name="supplier_id">{% for s in suppliers %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
-  <button class="btn btn--primary" type="submit">Add product</button>
+  <div class="field"><label for="np-name">{{ _('Name') }}</label><input class="input" id="np-name" name="name" required></div>
+  <div class="field"><label for="np-cat">{{ _('Category') }}</label><select class="input" id="np-cat" name="category">{% for c in cats %}<option value="{{ c }}">{{ _(c) }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="np-unit">{{ _('Unit') }}</label><input class="input" id="np-unit" name="unit" placeholder="{{ _('1 kg') }}" required></div>
+  <div class="field"><label for="np-price">{{ _('Price, ₸') }}</label><input class="input num" id="np-price" name="price" type="number" inputmode="numeric" required></div>
+  <div class="field"><label for="np-stock">{{ _('Stock') }}</label><input class="input num" id="np-stock" name="stock" type="number" inputmode="numeric" required></div>
+  <div class="field"><label for="np-min">{{ _('Minimum') }}</label><input class="input num" id="np-min" name="min_stock" type="number" inputmode="numeric" required></div>
+  <div class="field"><label for="np-sup">{{ _('Supplier') }}</label><select class="input" id="np-sup" name="supplier_id">{% for s in suppliers %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+  <button class="btn btn--primary" type="submit">{{ _('Add product') }}</button>
 </form></details>
 <div class="table-wrap mt"><table>
-<thead><tr><th>Product</th><th>Category</th><th>Supplier</th><th class="num">Stock</th><th class="num">Sold, 30 d</th><th class="num">Total sales</th><th>Price and minimum</th></tr></thead>
+<thead><tr><th>{{ _('Product') }}</th><th>{{ _('Category') }}</th><th>{{ _('Supplier') }}</th><th class="num">{{ _('Stock') }}</th><th class="num">{{ _('Sold, 30 d') }}</th><th class="num">{{ _('Total sales') }}</th><th>{{ _('Price and minimum') }}</th></tr></thead>
 <tbody>
 {% for p in rows %}
-<tr class="{{ 'is-low' if p.stock < p.min_stock }}"><td>{{ p.name }}<span class="sub">{{ p.unit }}{% if p.stock < p.min_stock %}, below minimum{% endif %}</span></td><td>{{ p.category }}</td><td class="small">{{ p.supplier }}</td>
+<tr class="{{ 'is-low' if p.stock < p.min_stock }}"><td>{{ _(p.name) }}<span class="sub">{{ p.unit|unit }}{% if p.stock < p.min_stock %}, {{ _('below minimum') }}{% endif %}</span></td><td>{{ _(p.category) }}</td><td class="small">{{ p.supplier }}</td>
 <td class="num">{{ p.stock }}</td><td class="num">{{ p.sold30 }}</td><td class="num">{{ p.revenue|kzt }}</td>
 <td><form method="post" class="row">{{ csrf() }}<input type="hidden" name="id" value="{{ p.id }}">
-  <label class="visually-hidden" for="pr-{{ p.id }}">Price of {{ p.name }}</label><input class="input input--num" id="pr-{{ p.id }}" name="price" type="number" inputmode="numeric" value="{{ p.price }}">
-  <label class="visually-hidden" for="mn-{{ p.id }}">Minimum of {{ p.name }}</label><input class="input input--num" id="mn-{{ p.id }}" name="min_stock" type="number" inputmode="numeric" value="{{ p.min_stock }}">
-  <button class="btn btn--small" type="submit">Save</button></form></td></tr>
+  <label class="visually-hidden" for="pr-{{ p.id }}">{{ _('Price, ₸') }}: {{ _(p.name) }}</label><input class="input input--num" id="pr-{{ p.id }}" name="price" type="number" inputmode="numeric" value="{{ p.price }}">
+  <label class="visually-hidden" for="mn-{{ p.id }}">{{ _('Minimum') }}: {{ _(p.name) }}</label><input class="input input--num" id="mn-{{ p.id }}" name="min_stock" type="number" inputmode="numeric" value="{{ p.min_stock }}">
+  <button class="btn btn--small" type="submit">{{ _('Save') }}</button></form></td></tr>
 {% endfor %}
 </tbody></table></div>
 {% endblock %}

@@ -1,33 +1,33 @@
-{% extends "base.html" %}{% block title %}AI forecast, Arbuz IS{% endblock %}{% block content %}
-<div class="head"><h1>Demand forecast</h1><p>Linear trend over 8 weeks of sales with weekday seasonality. Checked against the last 7 real days.</p></div>
+{% extends "base.html" %}{% block title %}{{ _('AI forecast') }}, Arbuz IS{% endblock %}{% block content %}
+<div class="head"><h1>{{ _('Demand forecast') }}</h1><p>{{ _('Linear trend over 8 weeks of sales with weekday seasonality. Checked against the last 7 real days.') }}</p></div>
 <div class="grid-2">
 <section class="sheet">
   <form method="get" class="row">
-    <label class="label" for="pid">Product</label>
+    <label class="label" for="pid">{{ _('Product') }}</label>
     <select class="input" id="pid" name="pid" onchange="this.form.submit()">
-    {% for r in fc %}<option value="{{ r.id }}" {{ 'selected' if r.id==sel.id }}>{{ r.name }}</option>{% endfor %}</select>
-    <noscript><button class="btn" type="submit">Show</button></noscript>
+    {% for r in fc %}<option value="{{ r.id }}" {{ 'selected' if r.id==sel.id }}>{{ _(r.name) }}</option>{% endfor %}</select>
+    <noscript><button class="btn" type="submit">{{ _('Show') }}</button></noscript>
   </form>
-  <div class="chart-box chart-box--tall mt"><canvas id="fc" aria-label="Actual daily sales and the 7-day forecast for {{ sel.name }}"></canvas></div>
-  <p class="small muted">Solid line: actual units per day. Dashed: forecast.</p>
+  <div class="chart-box chart-box--tall mt"><canvas id="fc" aria-label="{{ _('Demand forecast') }}: {{ _(sel.name) }}"></canvas></div>
+  <p class="small muted">{{ _('Solid line: actual units per day. Dashed: forecast.') }}</p>
   <dl class="facts mt">
-    <dt>Sold, last 7 days</dt><dd class="num">{{ sel.last7 }}</dd>
-    <dt>Forecast, next 7 days</dt><dd class="num">{{ sel.forecast_7d }}</dd>
-    <dt>In stock</dt><dd class="num">{{ sel.stock }}</dd>
-    <dt>Average error</dt><dd class="num">±{{ sel.mae }} a day</dd>
+    <dt>{{ _('Sold, last 7 days') }}</dt><dd class="num">{{ sel.last7 }}</dd>
+    <dt>{{ _('Forecast, next 7 days') }}</dt><dd class="num">{{ sel.forecast_7d }}</dd>
+    <dt>{{ _('In stock') }}</dt><dd class="num">{{ sel.stock }}</dd>
+    <dt>{{ _('Average error') }}</dt><dd class="num">±{{ sel.mae }} {{ _('a day') }}</dd>
   </dl>
   <div class="notice {{ 'notice--alert' if sel.reorder_qty else 'notice--success' }} mt">
-    <span>{% if sel.reorder_qty %}<b>Recommendation:</b> order <span class="num">{{ sel.reorder_qty }}</span> from {{ sel.supplier }}, arriving in {{ sel.lead_days }} d. Stock lasts about {{ sel.days_left }} days.
-    {% elif sel.incoming %}<b>No extra order needed:</b> <span class="num">{{ sel.incoming }}</span> units already ordered cover the forecast. Stock lasts about {{ sel.days_left }} days.
-    {% else %}<b>Enough stock</b> for the forecast period, about {{ sel.days_left }} days.{% endif %}</span>
+    <span>{% if sel.reorder_qty %}<b>{{ _('Recommendation:') }}</b> {{ _('order {qty} from {sup}, arriving in {d} d. Stock lasts about {left} days.').format(qty=sel.reorder_qty, sup=sel.supplier, d=sel.lead_days, left=sel.days_left) }}
+    {% elif sel.incoming %}<b>{{ _('No extra order needed:') }}</b> {{ _('{n} units already ordered cover the forecast. Stock lasts about {left} days.').format(n=sel.incoming, left=sel.days_left) }}
+    {% else %}<b>{{ _('Enough stock') }}</b> {{ _('for the forecast period, about {left} days.').format(left=sel.days_left) }}{% endif %}</span>
   </div>
 </section>
 <section>
   <div class="table-wrap"><table>
-  <thead><tr><th>Product</th><th class="num">Last 7 d</th><th class="num">Next 7 d</th><th>Trend</th></tr></thead>
+  <thead><tr><th>{{ _('Product') }}</th><th class="num">{{ _('Last 7 d') }}</th><th class="num">{{ _('Next 7 d') }}</th><th>{{ _('Trend') }}</th></tr></thead>
   <tbody>
-  {% for r in fc %}<tr class="{{ 'is-low' if r.id==sel.id }}"><td><a href="?pid={{ r.id }}">{{ r.name }}</a></td><td class="num">{{ r.last7 }}</td><td class="num">{{ r.forecast_7d }}</td>
-  <td class="small">{% if r.forecast_7d > r.last7*1.05 %}Up{% elif r.forecast_7d < r.last7*0.95 %}Down{% else %}Flat{% endif %}</td></tr>{% endfor %}
+  {% for r in fc %}<tr class="{{ 'is-low' if r.id==sel.id }}"><td><a href="?pid={{ r.id }}">{{ _(r.name) }}</a></td><td class="num">{{ r.last7 }}</td><td class="num">{{ r.forecast_7d }}</td>
+  <td class="small">{% if r.forecast_7d > r.last7*1.05 %}{{ _('Up') }}{% elif r.forecast_7d < r.last7*0.95 %}{{ _('Down') }}{% else %}{{ _('Flat') }}{% endif %}</td></tr>{% endfor %}
   </tbody></table></div>
 </section>
 </div>

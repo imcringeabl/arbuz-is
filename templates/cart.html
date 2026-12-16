@@ -1,32 +1,33 @@
-{% extends "base.html" %}{% block title %}Cart, Arbuz IS{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ _('Cart') }}, Arbuz IS{% endblock %}{% block content %}
 <div class="narrow">
-<div class="head"><h1>Cart</h1></div>
+<div class="head"><h1>{{ _('Cart') }}</h1></div>
 {% if not c.lines %}
-<p class="empty">Your cart is empty. <a href="{{ url_for('shop') }}">Go to the shop</a></p>
+<p class="empty">{{ _('Your cart is empty.') }} <a href="{{ url_for('shop') }}">{{ _('Go to the shop') }}</a></p>
 {% else %}
 <div class="sheet">
   <div class="lines">
   {% for l in c.lines %}
     <div class="line">
       {% set img = product_img(l.p.name) %}{% if img %}<img class="thumb" src="{{ img }}" alt="" width="56" height="56">{% else %}<span class="thumb"></span>{% endif %}
-      <div><span class="item__name">{{ l.p.name }}</span><span class="item__meta block">{{ l.p.price|kzt }}, {{ l.p.unit }}</span>
-        {% if not l.ok %}<span class="item__meta"><span class="low">Only {{ l.p.stock }} in stock</span></span>{% endif %}</div>
+      <div><span class="item__name">{{ _(l.p.name) }}</span><span class="item__meta block">{{ l.p.price|kzt }}, {{ l.p.unit|unit }}</span>
+        {% if not l.ok %}<span class="item__meta"><span class="low">{{ _('Only {n} left').format(n=l.p.stock) }}</span></span>{% endif %}</div>
       <div class="qty">
-        <form method="post" action="{{ url_for('cart_add', pid=l.p.id) }}">{{ csrf() }}<input type="hidden" name="qty" value="-1"><button class="btn btn--small" type="submit" aria-label="One less {{ l.p.name }}">−</button></form>
+        <form method="post" action="{{ url_for('cart_add', pid=l.p.id) }}">{{ csrf() }}<input type="hidden" name="qty" value="-1"><button class="btn btn--small" type="submit" aria-label="−1 {{ _(l.p.name) }}">−</button></form>
         <span class="num">{{ l.qty }}</span>
-        <form method="post" action="{{ url_for('cart_add', pid=l.p.id) }}">{{ csrf() }}<input type="hidden" name="qty" value="1"><button class="btn btn--small" type="submit" aria-label="One more {{ l.p.name }}">+</button></form>
+        <form method="post" action="{{ url_for('cart_add', pid=l.p.id) }}">{{ csrf() }}<input type="hidden" name="qty" value="1"><button class="btn btn--small" type="submit" aria-label="+1 {{ _(l.p.name) }}">+</button></form>
       </div>
       <span class="num">{{ l.sum|kzt }}</span>
     </div>
   {% endfor %}
   </div>
   <div class="totals">
-    <div><span>Subtotal</span><span class="num">{{ c.subtotal|kzt }}</span></div>
-    {% if c.discount %}<div class="good"><span>Promo {{ c.promo.code }}, {{ c.segment }} customers</span><span class="num">−{{ c.discount|kzt }}</span></div>{% endif %}
-    <div><span>Delivery{% if c.fee == 0 %} <span class="small good">free{% if c.segment=='VIP' %} for VIP{% endif %}</span>{% endif %}</span><span class="num">{{ c.fee|kzt }}</span></div>
-    <div class="grand"><span>Total</span><span class="num">{{ c.total|kzt }}</span></div>
+    <div><span>{{ _('Subtotal') }}</span><span class="num">{{ c.subtotal|kzt }}</span></div>
+    {% if c.discount %}<div class="good"><span>{{ _('Promo') }} {{ c.promo.code }}, {{ _('{seg} customers').format(seg=_(c.segment)) }}</span><span class="num">−{{ c.discount|kzt }}</span></div>{% endif %}
+    <div><span>{{ _('Delivery') }}{% if c.fee == 0 %} <span class="small good">{{ _('free for VIP') if c.segment=='VIP' else _('free') }}</span>{% endif %}</span><span class="num">{{ c.fee|kzt }}</span></div>
+    <div class="grand"><span>{{ _('Total') }}</span><span class="num">{{ c.total|kzt }}</span></div>
   </div>
-  <a class="btn btn--primary btn--block mt" href="{{ url_for('checkout') }}">Checkout</a>
+  <a class="btn btn--primary btn--block mt" href="{{ url_for('checkout') }}">{{ _('Checkout') }}</a>
+  {% if not me %}<p class="small muted mt">{{ _('You will log in or create an account at checkout. Your cart stays.') }}</p>{% endif %}
 </div>
 {% endif %}
 </div>
